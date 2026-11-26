@@ -19,6 +19,12 @@ impl InProcessChannel {
     }
 }
 
+impl Drop for InProcessChannel {
+    fn drop(&mut self) {
+        self.host.release_connection_state();
+    }
+}
+
 impl ByteChannel for InProcessChannel {
     fn roundtrip(&mut self, request: &IpcMessage) -> Result<IpcMessage> {
         Ok(self.host.handle_message(request.clone()))

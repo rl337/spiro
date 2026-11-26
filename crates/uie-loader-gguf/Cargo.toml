@@ -10,6 +10,7 @@ rust-version.workspace = true
 default = []
 # Pi GPU / desktop Vulkan offload via llama.cpp (US-030). Enable on crystalline builds.
 vulkan = ["llama-cpp-2/vulkan"]
+cuda = ["llama-cpp-2/cuda"]
 
 [dependencies]
 uie-core = { path = "../uie-core" }

@@ -37,8 +37,7 @@ fn us_035_override_ci_binds_stubs_without_env() {
     let model = rt
         .load_model(&stubs_dir().join("image_filter.stub"))
         .unwrap();
-    let inputs =
-        uie_stub_models::sample_input(uie_stub_models::ModalityKind::ImageFilter).unwrap();
+    let inputs = uie_stub_models::sample_input(uie_stub_models::ModalityKind::ImageFilter).unwrap();
     let mut session = rt.create_session();
     let outcome = rt
         .infer(

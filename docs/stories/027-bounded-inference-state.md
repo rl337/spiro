@@ -26,6 +26,8 @@
 - [US-023](./023-inference-telemetry.md) — phase timing around prefill/decode
 - [US-025](./025-bounded-model-admission.md) — weight residency before state
 - [US-028](./028-constrained-benchmark-controls.md) — measure peak state under caps
+- [US-037](./037-kept-completion-context.md) — hold one admission across turns
+- [US-038](./038-connection-state-budget.md) — serve and IPC use this budget
 
 ## Terms used
 

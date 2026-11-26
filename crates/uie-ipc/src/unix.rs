@@ -52,6 +52,7 @@ impl UnixListenerChannel {
     }
 
     pub fn serve_one(&self) -> Result<()> {
+        let _release = ConnectionStateGuard { host: &self.host };
         let (mut stream, _) = self
             .listener
             .accept()
@@ -84,5 +85,15 @@ impl UnixListenerChannel {
         loop {
             self.serve_one()?;
         }
+    }
+}
+
+struct ConnectionStateGuard<'a> {
+    host: &'a InferenceEngineHost,
+}
+
+impl Drop for ConnectionStateGuard<'_> {
+    fn drop(&mut self) {
+        self.host.release_connection_state();
     }
 }

@@ -13,6 +13,7 @@ fn main() -> uie_core::Result<()> {
         loaders = ?uie_iv::serve_loader_mode_from_env(),
         "uie-serve composition"
     );
+    // loaders() stamps the injected inference-state budget onto GGUF (US-038).
     let host = InferenceEngineHost::new(inj.loaders());
 
     tracing::info!(socket = %socket.display(), "listening");

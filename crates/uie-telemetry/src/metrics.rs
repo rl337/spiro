@@ -20,9 +20,38 @@ pub struct InferMetrics {
     pub decode_tokens_per_sec: Option<f64>,
     /// End-to-end tokens per second (prompt + completion over `total_ms`).
     pub overall_tokens_per_sec: Option<f64>,
+    /// Context window admitted for this run. `None` until a budgeted completion fills it.
+    #[serde(default)]
+    pub admitted_n_ctx: Option<u32>,
+    /// Prompt tokens already resident in a kept context. `None` when the run did not measure reuse.
+    #[serde(default)]
+    pub reused_prefix_tokens: Option<u32>,
+    /// Prompt tokens decoded this turn (the suffix after a prefix hit). `None` when unmeasured.
+    #[serde(default)]
+    pub prefill_tokens: Option<u32>,
+    /// Tokens left resident after the turn. `None` when the context was not kept.
+    #[serde(default)]
+    pub cached_tokens: Option<u32>,
+    /// Draft tokens accepted by an exact verifier. Stays `None` until a drafter exists (US-037).
+    #[serde(default)]
+    pub accepted_draft_tokens: Option<u32>,
 }
 
 impl InferMetrics {
+    /// Record the context window for one completion. Draft acceptance stays unknown.
+    pub fn record_completion_window(
+        &mut self,
+        admitted_n_ctx: u32,
+        reused_prefix_tokens: u32,
+        prefill_tokens: u32,
+        cached_tokens: Option<u32>,
+    ) {
+        self.admitted_n_ctx = Some(admitted_n_ctx);
+        self.reused_prefix_tokens = Some(reused_prefix_tokens);
+        self.prefill_tokens = Some(prefill_tokens);
+        self.cached_tokens = cached_tokens;
+    }
+
     pub fn recompute_rates(&mut self) {
         if self.decode_ms > 0.0 && self.completion_tokens > 0 {
             self.decode_tokens_per_sec =

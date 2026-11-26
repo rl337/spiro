@@ -66,6 +66,8 @@ Derived from Trouble inspiration (`docs/inspiration/`); see the [implementation 
 |----|--------|----------|--------|
 | [US-025](./025-bounded-model-admission.md) | Bounded model admission & residency | Jack, Liz | partial |
 | [US-027](./027-bounded-inference-state.md) | Bounded inference state | Liz, Pete | partial |
+| [US-037](./037-kept-completion-context.md) | Kept GGUF completion context | Liz, Pete | partial |
+| [US-038](./038-connection-state-budget.md) | Connection-scoped state budget | Pete, Liz | partial |
 | [US-028](./028-constrained-benchmark-controls.md) | Constrained benchmarks & trustworthy comparisons | Pete, Jack | partial |
 | [US-029](./029-capability-aware-kernels.md) | Capability-aware optimized execution | Pete, Toofer | partial |
 | [US-030](./030-pi-gpu-backend.md) | Raspberry Pi GPU backend | Pete, Jack | planned (hardware-gated) |
@@ -88,3 +90,4 @@ See [acceptance-tests.md](../acceptance-tests.md) and [contributing.md](../contr
 - **`uie-pipeline`:** US-022  
 - **`uie-acceptance`, `python/acceptance/`:** all US-*  
 - **Edge (planned):** US-025 admission, US-027 state, US-028 bench controls, US-029 kernels, US-030 Pi GPU, US-031 NPU — see [`docs/inspiration/implementation-plan-edge-2026-11-24.md`](../inspiration/implementation-plan-edge-2026-11-24.md)
+- **Kept completion:** US-037 context lifetime, US-038 connection budget and release

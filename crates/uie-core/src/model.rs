@@ -1,8 +1,10 @@
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 use crate::backend::Backend;
 use crate::error::{Error, Result};
 use crate::ops::Op;
+use crate::resource::InferenceStateBudget;
 use crate::runtime::ExecutionPlan;
 use crate::tensor::{DataType, Shape, Tensor};
 use uie_telemetry::ExecutionRecorder;
@@ -31,6 +33,12 @@ pub trait InferenceExecutor: Send + Sync {
 
     /// Every executor must record phases on `telemetry` (stubs, GGUF, ONNX, …).
     fn infer(&self, inputs: &[Tensor], telemetry: &mut ExecutionRecorder) -> Result<Vec<Tensor>>;
+
+    /// Drop a kept completion context and release its state admission (US-037, US-038).
+    ///
+    /// Called when a Unix connection or in-process channel ends. Executors that
+    /// do not keep a context use the default.
+    fn release_inference_state(&self) {}
 }
 
 /// Graph / op-plan representation (scaffold path).
@@ -47,6 +55,11 @@ pub trait ModelLoader: Send + Sync {
     fn can_load(&self, path: &Path) -> bool;
 
     fn load(&self, path: &Path, backend: &dyn Backend) -> Result<Box<dyn InferenceExecutor>>;
+
+    /// Composition root stamps the injected context budget before the loader is shared (US-038).
+    fn bind_inference_state_budget(&mut self, budget: Arc<dyn InferenceStateBudget>) {
+        let _ = budget;
+    }
 }
 
 /// In-memory model built from an execution plan (scaffold default).

@@ -110,6 +110,8 @@ UIE_ACCEPTANCE_MODE=live cargo test -p uie-acceptance
 | US-034 | `us_034_in_process_host.rs` | — | host-shaped injector + stub stack |
 | US-035 | `us_035_host_stub_bindings.rs` | — | OverrideCi stub loaders/embedder |
 | US-036 | `us_036_host_live_model_di.rs` | — | live override contract; weights gated |
+| US-037 | `us_037_kept_context.rs` | `live_us_037_kept_gguf_context` (`gguf`) | one admission, prefix reuse, draft tokens unknown |
+| US-038 | `us_038_connection_state.rs` | — | injected state budget; release when the connection ends |
 
 Additional crate tests (also cited in stories):
 

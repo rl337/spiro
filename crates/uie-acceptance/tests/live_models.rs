@@ -230,6 +230,56 @@ fn live_us_010_gguf_text_completion() {
     assert_story_events(&log, &["gguf_completion_metrics"]);
 }
 
+#[cfg(feature = "gguf")]
+#[test]
+fn live_us_037_kept_gguf_context() {
+    let mut log = StoryEventLog::new("US-037");
+    if skip_live(&mut log, "live_us_037_kept_gguf_context") {
+        return;
+    }
+    let model_path =
+        match std::env::var("UIE_GGUF_MODEL").or_else(|_| std::env::var("UIE_LIVE_MODEL_PATH")) {
+            Ok(p) => std::path::PathBuf::from(p),
+            Err(_) => {
+                log.record("live_skipped_no_gguf_path");
+                assert_story_events(&log, &["live_skipped_no_gguf_path"]);
+                return;
+            }
+        };
+    if !model_path.is_file() {
+        log.record("live_skipped_gguf_missing");
+        assert_story_events(&log, &["live_skipped_gguf_missing"]);
+        return;
+    }
+    let prompt = std::env::var("UIE_LLM_PROMPT").unwrap_or_else(|_| "Say hi.".into());
+    let opts = uie_loader_gguf::CompleteOptions {
+        max_new_tokens: 8,
+        temperature: 0.0,
+        ..Default::default()
+    };
+    let engine = uie_loader_gguf::GgufEngine::load(&model_path).expect("load");
+    let budget = uie_core::UnlimitedInferenceStateBudget;
+    let mut session = uie_loader_gguf::GgufCompletionSession::open(&engine, opts, &budget);
+    let first = session.turn(&prompt).expect("first turn");
+    assert_eq!(first.metrics.reused_prefix_tokens, Some(0));
+    assert_eq!(
+        first.metrics.prefill_tokens,
+        Some(first.metrics.prompt_tokens)
+    );
+    assert!(first.metrics.cached_tokens.is_some());
+    assert!(first.metrics.accepted_draft_tokens.is_none());
+    let second = session.turn(&prompt).expect("second turn");
+    assert_eq!(
+        second.metrics.reused_prefix_tokens,
+        Some(second.metrics.prompt_tokens)
+    );
+    assert_eq!(second.metrics.prefill_tokens, Some(0));
+    assert!(second.metrics.accepted_draft_tokens.is_none());
+    session.close();
+    log.record("kept_context_prefix_reuse");
+    assert_story_events(&log, &["kept_context_prefix_reuse"]);
+}
+
 #[test]
 fn live_us_022_byte_pipeline_workspace_onnx_or_stub() {
     let mut log = StoryEventLog::new("US-022");

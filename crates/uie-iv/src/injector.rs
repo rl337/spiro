@@ -60,7 +60,12 @@ impl Injector {
     }
 
     pub fn loaders(&self) -> Vec<Box<dyn ModelLoader>> {
-        self.loader_set.loaders()
+        let mut loaders = self.loader_set.loaders();
+        let budget = Arc::clone(&self.inference_state_budget);
+        for loader in &mut loaders {
+            loader.bind_inference_state_budget(Arc::clone(&budget));
+        }
+        loaders
     }
 
     /// Injected memory budget (US-025); defaults to unlimited when unbound.

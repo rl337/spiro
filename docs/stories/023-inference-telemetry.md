@@ -26,6 +26,7 @@
 - [US-020](./020-inference-byte-channel.md) — trace on wire
 - [US-010](./010-llm-text-completions.md) — TTFT on LLM
 - [US-022](./022-byte-channel-pipeline.md) — per-hop hop_ms logs
+- [US-037](./037-kept-completion-context.md) — prefix, prefill, and kept-context counters; draft acceptance stays unknown
 
 ## Terms used
 

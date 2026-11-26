@@ -29,8 +29,8 @@ fn us_034_host_injector_resolves_stub_stack() {
         rt.register_loader(loader);
     }
     let model = rt.load_model(&stubs_dir().join("llm.stub")).unwrap();
-    let inputs = uie_stub_models::sample_input(uie_stub_models::ModalityKind::LlmTextCompletion)
-        .unwrap();
+    let inputs =
+        uie_stub_models::sample_input(uie_stub_models::ModalityKind::LlmTextCompletion).unwrap();
     let mut session = rt.create_session();
     let outcome = rt
         .infer(

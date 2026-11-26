@@ -12,16 +12,10 @@ use uie_core::error::{Error, Result};
 use crate::gpu::GgufGpuOffload;
 
 /// Options for loading GGUF weights (US-030 GPU offload).
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, Default)]
 pub struct GgufLoadOptions {
     /// Layers placed on GPU; `0` keeps weights on CPU.
     pub n_gpu_layers: u32,
-}
-
-impl Default for GgufLoadOptions {
-    fn default() -> Self {
-        Self { n_gpu_layers: 0 }
-    }
 }
 
 impl From<GgufGpuOffload> for GgufLoadOptions {

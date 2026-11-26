@@ -7,6 +7,7 @@
 pub mod accelerator;
 pub mod backend;
 pub mod capability;
+pub mod completion_session;
 pub mod error;
 pub mod infer;
 pub mod model;
@@ -30,6 +31,10 @@ pub use capability::{
     fill_f32_dispatch, fill_f32_scalar, require_feature, select_kernel, select_kernel_traced,
     CapabilityEvent, CapabilityProbe, CpuFeature, DispatchDecision, FakeCapabilityProbe,
     KernelPath,
+};
+pub use completion_session::{
+    begin_turn, commit_cold, commit_warm, prefix_reuse, release_held, HeldCompletion, PrefixReuse,
+    TurnStart,
 };
 pub use error::{Error, Result};
 pub use infer::InferOutcome;

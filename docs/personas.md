@@ -36,5 +36,7 @@ User stories use first names from **30 Rock** as stand-ins for who cares about e
 | [US-017](./stories/017-multimodal-text-image-to-text.md) | Liz | Image+text chat (VLM). |
 | [US-018](./stories/018-audio-to-audio.md) | Pete | Audio enhancement / conversion. |
 | [US-019](./stories/019-image-to-image.md) | Tracy | Img2img and inpainting. |
+| [US-037](./stories/037-kept-completion-context.md) | Liz, Pete | Keep one GGUF context across turns on a small machine. |
+| [US-038](./stories/038-connection-state-budget.md) | Pete, Liz | The serve path uses the same context budget and releases it when the client leaves. |
 
 When adding a story, pick one or more personas from the table (or justify a new name in this file).

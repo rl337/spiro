@@ -21,6 +21,9 @@ fn main() -> uie_core::Result<()> {
     if args.len() >= 2 && args[1] == "list-gpu" {
         return list_gpu();
     }
+    if args.len() >= 2 && args[1] == "bench" {
+        return run_bench(&args);
+    }
 
     let chat_mode =
         args.iter().any(|a| a == "--chat") || env::var("UIE_LLM_CHAT").is_ok_and(|v| v == "1");
@@ -29,6 +32,7 @@ fn main() -> uie_core::Result<()> {
         .or_else(|| env::var("UIE_LLM_PROMPT").ok())
         .unwrap_or_else(|| {
             eprintln!("usage: uie-llm --prompt \"...\" [--chat] [--gpu-layers N | --cpu-only] [--model PATH | --registry-id ID | --auto-qwen3-2b]");
+            eprintln!("       uie-llm bench [--repeats N] [--gpu-layers N | --cpu-only] [--model PATH]");
             eprintln!("       uie-llm list-gguf");
             eprintln!("       uie-llm list-gpu");
             std::process::exit(2);
@@ -250,6 +254,22 @@ fn flag_value(args: &[String], flag: &str) -> Option<String> {
     args.iter()
         .position(|a| a == flag)
         .and_then(|i| args.get(i + 1).cloned())
+}
+
+fn run_bench(args: &[String]) -> uie_core::Result<()> {
+    let repeats: usize = flag_value(args, "--repeats")
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(3);
+    let model_path = resolve_model_path(args)?;
+    let offload = resolve_gpu_offload(args);
+    eprintln!(
+        "bench model={} repeats={repeats} gpu_layers={}",
+        model_path.display(),
+        offload.n_gpu_layers
+    );
+    let report = uie_loader_gguf::run_prefix_bench(&model_path, offload, repeats)?;
+    print!("{}", uie_loader_gguf::format_bench_report(&report));
+    Ok(())
 }
 
 fn print_completion(outs: &[Tensor]) {

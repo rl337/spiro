@@ -46,9 +46,17 @@ An **execution trace** is a structured record of one inference run: phase timing
 
 ### Inference state {#inference-state}
 
-**Inference state** is the per-session working memory of a running model—typically KV cache, scratch, and related buffers—distinct from weight residency. Bounded by [US-027](./stories/027-bounded-inference-state.md).
+**Inference state** is the per-session working memory of a running model—typically KV cache, scratch, and related buffers—distinct from weight residency. Bounded by [US-027](./stories/027-bounded-inference-state.md). A kept GGUF completion holds one admission until the session closes ([US-037](./stories/037-kept-completion-context.md)).
 
-**See also:** [US-004](./stories/004-runtime-sessions.md), [US-010](./stories/010-llm-text-completions.md), [US-027](./stories/027-bounded-inference-state.md)
+**See also:** [US-004](./stories/004-runtime-sessions.md), [US-010](./stories/010-llm-text-completions.md), [US-027](./stories/027-bounded-inference-state.md), [US-037](./stories/037-kept-completion-context.md)
+
+---
+
+### Prefix reuse {#prefix-reuse}
+
+**Prefix reuse** is decoding only the prompt tokens that are not already resident in a kept completion context. The match is an exact token prefix of that one sequence. A divergent prompt trims the cache back to the shared prefix. It is not a multi-tenant prefix cache ([US-037](./stories/037-kept-completion-context.md)).
+
+**See also:** [US-037](./stories/037-kept-completion-context.md), [US-027](./stories/027-bounded-inference-state.md)
 
 ---
 
@@ -62,9 +70,9 @@ An **in-process host** is a sibling product (e.g. weirdness) that depends on Spi
 
 ### Infer metrics {#infer-metrics}
 
-**Infer metrics** are aggregate numbers for a run: prompt/completion token counts, **time to first token (TTFT)**, prefill vs decode latency, tokens/sec, and summed time on CPU vs GPU. Used to evaluate quantization, batching, and kernel swaps.
+**Infer metrics** are aggregate numbers for a run: prompt/completion token counts, **time to first token (TTFT)**, prefill vs decode latency, tokens/sec, and summed time on CPU vs GPU. A kept completion also records the admitted context window, reused prefix tokens, tokens actually prefilled, and tokens left resident. **Accepted draft tokens** stay unknown until a drafter exists. Used to evaluate quantization, batching, and kernel swaps.
 
-**See also:** [US-023](./stories/023-inference-telemetry.md)
+**See also:** [US-023](./stories/023-inference-telemetry.md), [US-037](./stories/037-kept-completion-context.md)
 
 ---
 
@@ -356,7 +364,7 @@ A **token** is a chunk of text the LLM reads or writes internally. Prompts and [
 
 ---
 
-### Composition root (uie-iv)
+### Composition root (uie-iv) {#composition-root-uie-iv}
 
 A **composition root** binds CI vs live implementations through [`uie-iv`](../crates/uie-iv/README.md) modules (analogous to [pyiv](https://github.com/rl337/pyiv)), replacing scattered environment conditionals.
 

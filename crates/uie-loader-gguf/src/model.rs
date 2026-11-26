@@ -1,39 +1,62 @@
 use std::path::Path;
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
+
+use llama_cpp_2::llama_backend::LlamaBackend;
+use llama_cpp_2::model::LlamaModel;
 
 use uie_core::error::{Error, Result};
 use uie_core::model::{InferenceExecutor, IoSpec, ModelMetadata};
+use uie_core::resource::{InferenceStateBudget, UnlimitedInferenceStateBudget};
 use uie_core::tensor::{DataType, Shape, Tensor};
-use uie_telemetry::{ComputeDevice, ExecutionRecorder};
+use uie_telemetry::ExecutionRecorder;
 
 pub const MAX_PROMPT_BYTES: usize = 2048;
 const MAX_NEW_TOKENS: usize = 128;
 const PAD_TOKEN_ID: i32 = 0;
 
-use crate::complete::{complete_from_prompt, CompleteOptions};
+use crate::complete::{drive_turn, CompleteOptions, KeptGgufContext};
 use crate::engine::GgufEngine;
+use crate::gpu::GgufGpuOffload;
 
 pub struct GgufLlmExecutor {
-    engine: GgufEngine,
+    /// Dropped before `engine` so the llama context dies while the model is alive.
+    kept: Mutex<KeptGgufContext>,
+    engine: Box<GgufEngine>,
+    budget: Arc<dyn InferenceStateBudget>,
     max_new_tokens: usize,
+    context_tokens: u32,
     metadata: ModelMetadata,
     inputs: Vec<IoSpec>,
     outputs: Vec<IoSpec>,
-    /// Serialized infer: llama context is not thread-safe.
-    gate: Mutex<()>,
 }
 
 impl GgufLlmExecutor {
-    pub fn from_path(path: &Path, max_new_tokens: usize) -> Result<Self> {
-        let engine = GgufEngine::load(path)?;
+    pub fn from_path(
+        path: &Path,
+        max_new_tokens: usize,
+        budget: Arc<dyn InferenceStateBudget>,
+    ) -> Result<Self> {
+        Self::from_path_with_offload(path, max_new_tokens, budget, GgufGpuOffload::cpu_only())
+    }
+
+    pub fn from_path_with_offload(
+        path: &Path,
+        max_new_tokens: usize,
+        budget: Arc<dyn InferenceStateBudget>,
+        offload: GgufGpuOffload,
+    ) -> Result<Self> {
+        let engine = GgufEngine::load_with_offload(path, offload)?;
         let name = path
             .file_stem()
             .and_then(|s| s.to_str())
             .unwrap_or("gguf")
             .to_string();
         Ok(Self {
-            engine,
+            kept: Mutex::new(KeptGgufContext::default()),
+            engine: Box::new(engine),
+            budget,
             max_new_tokens,
+            context_tokens: CompleteOptions::default().context_tokens,
             metadata: ModelMetadata {
                 name,
                 format: "gguf".into(),
@@ -56,8 +79,19 @@ impl GgufLlmExecutor {
                     dtype: DataType::I32,
                 },
             ],
-            gate: Mutex::new(()),
         })
+    }
+
+    pub fn set_context_tokens(&mut self, context_tokens: u32) {
+        self.context_tokens = context_tokens;
+    }
+
+    pub fn with_unlimited_budget(path: &Path, max_new_tokens: usize) -> Result<Self> {
+        Self::from_path(
+            path,
+            max_new_tokens,
+            Arc::new(UnlimitedInferenceStateBudget),
+        )
     }
 
     pub fn path(&self) -> &Path {
@@ -79,28 +113,24 @@ impl InferenceExecutor for GgufLlmExecutor {
     }
 
     fn infer(&self, inputs: &[Tensor], telemetry: &mut ExecutionRecorder) -> Result<Vec<Tensor>> {
-        let _guard = self
-            .gate
-            .lock()
-            .map_err(|_| Error::Runtime("gguf infer lock".into()))?;
-
         if inputs.is_empty() {
             return Err(Error::Runtime("expected prompt tensor".into()));
         }
 
-        let device = if std::env::var("UIE_GGUF_GPU").is_ok_and(|v| v == "1") {
-            ComputeDevice::Gpu
+        let device = if self.engine.gpu_offload_active() {
+            uie_telemetry::ComputeDevice::Gpu
         } else {
-            ComputeDevice::Cpu
+            uie_telemetry::ComputeDevice::Cpu
         };
 
         let result = telemetry.phase("gguf_complete", device, || {
             let prompt = prompt_from_tensor(&inputs[0])?;
             let opts = CompleteOptions {
                 max_new_tokens: self.max_new_tokens as u32,
+                context_tokens: self.context_tokens,
                 ..CompleteOptions::default()
             };
-            complete_from_prompt(&self.engine, &prompt, &opts)
+            self.turn_kept(&prompt, &opts)
         })?;
         merge_gguf_metrics(telemetry, &result);
 
@@ -119,6 +149,54 @@ impl InferenceExecutor for GgufLlmExecutor {
             Tensor::from_bytes(DataType::U8, Shape::new([MAX_NEW_TOKENS]), text_buf)?,
             Tensor::from_i32_slice(Shape::new([1, MAX_NEW_TOKENS]), &out_ids)?,
         ])
+    }
+
+    fn release_inference_state(&self) {
+        if let Ok(mut kept) = self.kept.lock() {
+            kept.release(self.budget.as_ref());
+        }
+    }
+}
+
+impl GgufLlmExecutor {
+    fn turn_kept(
+        &self,
+        prompt: &str,
+        opts: &CompleteOptions,
+    ) -> Result<crate::complete::CompleteResult> {
+        let backend_ptr = &self.engine.backend as *const LlamaBackend;
+        let model_ptr = &self.engine.model as *const LlamaModel;
+        let gpu = self.engine.gpu_offload_active();
+        let mut kept = self
+            .kept
+            .lock()
+            .map_err(|_| Error::Runtime("gguf context lock".into()))?;
+        let tokens = self
+            .engine
+            .model
+            .vocab()
+            .tokenize(prompt.as_bytes(), true, true);
+        let prompt_ids: Vec<i32> = tokens.iter().map(|token| token.0).collect();
+        // SAFETY: `engine` is boxed, so the model address stays put when the
+        // executor moves. These `'static` borrows are not stored. The context
+        // kept in `kept` holds the C model pointer and is dropped before `engine`.
+        let backend: &'static LlamaBackend = unsafe { &*backend_ptr };
+        let model: &'static LlamaModel = unsafe { &*model_ptr };
+        let budget = self.budget.as_ref();
+        let crate::complete::KeptGgufContext { ctx, held } = &mut *kept;
+        drive_turn(
+            crate::complete::DriveTurn {
+                backend,
+                model,
+                gpu,
+                budget,
+                opts,
+                prompt: &prompt_ids,
+                keep: true,
+            },
+            ctx,
+            held,
+        )
     }
 }
 

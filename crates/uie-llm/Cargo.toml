@@ -14,6 +14,7 @@ path = "src/main.rs"
 default = []
 # Build llama.cpp with Vulkan (Pi 5 V3D / Mesa). Used by crystalline experiment image.
 vulkan = ["uie-loader-gguf/vulkan"]
+cuda = ["uie-loader-gguf/cuda"]
 
 [dependencies]
 uie-catalog = { path = "../uie-catalog" }

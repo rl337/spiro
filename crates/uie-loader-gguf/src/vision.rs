@@ -186,8 +186,7 @@ fn run_decode_loop(
         } else {
             None
         },
-        decode_tokens_per_sec: None,
-        overall_tokens_per_sec: None,
+        ..InferMetrics::default()
     };
     metrics.recompute_rates();
 

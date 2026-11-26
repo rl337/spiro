@@ -195,4 +195,17 @@ impl InferenceEngineHost {
         guard.insert(path.to_path_buf(), Arc::clone(&arc));
         Ok(arc)
     }
+
+    /// Release kept completion state on every cached executor (US-038).
+    ///
+    /// A Unix connection and an in-process channel call this when the client
+    /// session ends, so the next client admits its own context.
+    pub fn release_connection_state(&self) {
+        let Ok(guard) = self.models.lock() else {
+            return;
+        };
+        for model in guard.values() {
+            model.release_inference_state();
+        }
+    }
 }
