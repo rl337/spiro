@@ -2,6 +2,11 @@
 
 The **Universal Inference Engine (UIE)** is this repo’s Rust engine for running models and demo workloads. These docs explain it in plain language.
 
+See the [Python API reference](api.md), [documentation build guide](documentation.md),
+and [project identity](branding.md) for the Sphinx site and project logo.
+For integration, begin with the [public API policy](public-api.md),
+[Rust host API](rust-api.md), or [local IPC protocol](ipc-protocol.md).
+
 **Mandate:** good inference **at any scale**; when we must compromise, prefer
 **edge/embedded** performance. See [mandate.md](./mandate.md).
 

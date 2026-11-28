@@ -1,3 +1,7 @@
+//! Configuration owned by an embedding provider.
+
+#![deny(missing_docs)]
+
 use std::path::PathBuf;
 
 /// Operator knobs owned by the embedder injectable (EMB-08 / DI-01).
@@ -7,9 +11,12 @@ pub struct TextEmbedderConfig {
     pub model_dir: Option<PathBuf>,
     /// Expected output dimension; stub must match, live load must match.
     pub expected_dimensions: usize,
-    /// Intra-op thread hint for CPU backends (1–4 recommended on Pi).
+    /// Intra-op thread hint (default 2); unused and unvalidated by the current stub.
     pub threads: usize,
-    /// Soft character budget before stub/live truncation (hub `CHUNK_MAX_CHARS`).
+    /// Stub keeps the first N Unicode scalar values (default 1200, zero acts as 1).
+    ///
+    /// This is not a token limit. A future live provider must document its own
+    /// token-window rule rather than assuming this hint guarantees model fit.
     pub max_chars: usize,
 }
 

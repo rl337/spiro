@@ -1,3 +1,7 @@
+//! Successful inference outcomes and runtime execution plumbing.
+
+#![deny(missing_docs)]
+
 use uie_telemetry::{ComputeDevice, ExecutionRecorder, ExecutionTrace};
 
 use crate::backend::Backend;
@@ -6,13 +10,19 @@ use crate::model::InferenceExecutor;
 use crate::runtime::Session;
 use crate::tensor::Tensor;
 
-/// Result of [`InferenceRuntime::infer`].
+/// Result of [`crate::InferenceRuntime::infer`].
 #[derive(Debug)]
 pub struct InferOutcome {
+    /// Owned executor results in declared output order.
     pub outputs: Vec<Tensor>,
+    /// Finished success trace, also emitted to the global telemetry sink.
     pub trace: ExecutionTrace,
 }
 
+/// Low-level implementation of [`crate::InferenceRuntime::infer`].
+///
+/// Has the same validation, ownership, failure, and lifecycle limitations as
+/// the runtime method. Most application callers should use the runtime entrypoint.
 pub fn run_infer_with_trace(
     backend: &dyn Backend,
     model: &dyn InferenceExecutor,

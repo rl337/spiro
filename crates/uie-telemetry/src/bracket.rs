@@ -1,6 +1,6 @@
 //! Trustworthy A/B/A benchmark brackets (US-028).
 //!
-//! Extends US-023 metrics with validity gates — does not replace [`InferMetrics`].
+//! Extends US-023 metrics with validity gates — does not replace [`crate::InferMetrics`].
 
 use serde::{Deserialize, Serialize};
 

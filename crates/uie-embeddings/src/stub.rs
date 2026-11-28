@@ -9,14 +9,21 @@ use crate::traits::TextEmbedder;
 
 /// Fixed stub identity — must not collide with live BGE / MiniLM ids.
 pub const STUB_MODEL_ID: &str = "uie-stub-text-embed-v1";
+/// Fixed number of values per stub vector; not configurable.
 pub const STUB_DIMENSIONS: usize = 384;
 
 #[derive(Debug, Clone)]
+/// Deterministic hash embedder for CI; no neural weights or semantic guarantees.
 pub struct StubTextEmbedder {
     config: TextEmbedderConfig,
 }
 
 impl StubTextEmbedder {
+    /// Own configuration, rejecting any dimension other than 384.
+    ///
+    /// No I/O, weight load, or thread-pool construction occurs. `model_dir` and
+    /// `threads` are currently unused. Returns `Error::ModelLoad` for an invalid
+    /// dimension; see [`TextEmbedder::embed`] for batch and truncation behavior.
     pub fn new(config: TextEmbedderConfig) -> Result<Self> {
         if config.expected_dimensions == 0 {
             return Err(Error::ModelLoad(
@@ -32,6 +39,7 @@ impl StubTextEmbedder {
         Ok(Self { config })
     }
 
+    /// Build the 384-dimensional CI provider with a 1200-character prefix limit.
     pub fn with_defaults() -> Self {
         Self::new(TextEmbedderConfig::stub()).expect("default stub config")
     }
@@ -46,11 +54,7 @@ impl TextEmbedder for StubTextEmbedder {
         STUB_DIMENSIONS
     }
 
-    fn embed(
-        &self,
-        texts: &[String],
-        telemetry: &mut ExecutionRecorder,
-    ) -> Result<Vec<Vec<f32>>> {
+    fn embed(&self, texts: &[String], telemetry: &mut ExecutionRecorder) -> Result<Vec<Vec<f32>>> {
         telemetry.tag_stub_executor(STUB_MODEL_ID, "US-033");
 
         if texts.is_empty() {
@@ -93,7 +97,9 @@ impl TextEmbedder for StubTextEmbedder {
             }
             let expect = vectors[0].len();
             if expect == 0 || expect != dim {
-                return Err(Error::Runtime("embed produced empty or wrong-dim vector".into()));
+                return Err(Error::Runtime(
+                    "embed produced empty or wrong-dim vector".into(),
+                ));
             }
             for v in &vectors {
                 if v.len() != expect {

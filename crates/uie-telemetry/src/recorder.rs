@@ -5,6 +5,11 @@ use crate::metrics::InferMetrics;
 use crate::sink::global_sink;
 use crate::trace::{ExecutionTrace, PhaseSpan};
 
+/// Mutable per-run trace builder. Create a fresh recorder for each run.
+///
+/// Owned runtime calls finish it; direct executor/embed calls borrow it and leave
+/// finishing to the caller. Dropping it emits nothing. Cloning copies phases and
+/// start time, not an independent fresh run. No tensor contents are recorded here.
 #[derive(Debug, Clone)]
 pub struct ExecutionRecorder {
     run_id: String,
@@ -19,6 +24,9 @@ pub struct ExecutionRecorder {
 }
 
 impl ExecutionRecorder {
+    /// Start a wall clock with a caller-defined correlation id and empty metrics.
+    ///
+    /// The id is not generated or checked for uniqueness. No sink I/O occurs yet.
     pub fn new(run_id: impl Into<String>) -> Self {
         Self {
             run_id: run_id.into(),
@@ -33,17 +41,20 @@ impl ExecutionRecorder {
         }
     }
 
+    /// Set display model name and format, returning the owned recorder.
     pub fn with_model(mut self, name: impl Into<String>, format: impl Into<String>) -> Self {
         self.model_name = Some(name.into());
         self.model_format = Some(format.into());
         self
     }
 
+    /// Set the backend diagnostic label, returning the owned recorder.
     pub fn with_backend(mut self, id: impl Into<String>) -> Self {
         self.backend_id = Some(id.into());
         self
     }
 
+    /// Set an informational transport label, such as `ipc`.
     pub fn with_transport(mut self, t: impl Into<String>) -> Self {
         self.transport = Some(t.into());
         self
@@ -66,10 +77,18 @@ impl ExecutionRecorder {
         }
     }
 
+    /// Borrow counters for an executor to populate measurements.
+    ///
+    /// Durations use milliseconds and rates use tokens/second. Values are not
+    /// validated here; inapplicable/unmeasured optional fields should remain `None`.
     pub fn metrics_mut(&mut self) -> &mut InferMetrics {
         &mut self.metrics
     }
 
+    /// Append a phase and add its supplied duration to applicable device totals.
+    ///
+    /// Duration is milliseconds; no validation or automatic timing occurs. Nested
+    /// phases can double-count device totals relative to wall time.
     pub fn record_phase_ms(
         &mut self,
         name: impl Into<String>,
@@ -98,6 +117,12 @@ impl ExecutionRecorder {
         out
     }
 
+    /// Consume this recorder, calculate wall time/rates, emit, and return the trace.
+    ///
+    /// Emission is synchronous through the process-wide sink and may block. The
+    /// sink API reports no errors; the JSONL sink is best-effort. Panics in a custom
+    /// sink propagate. Call once after the measured operation, including explicit
+    /// finishing after direct-call errors if partial phases are required.
     pub fn finish(mut self) -> ExecutionTrace {
         self.metrics.total_ms = self.started.elapsed().as_secs_f64() * 1000.0;
         self.metrics.recompute_rates();

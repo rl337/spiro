@@ -5,12 +5,17 @@ use crate::device::ComputeDevice;
 /// Aggregate counters for one inference run (LLM-oriented; other modalities fill what applies).
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct InferMetrics {
+    /// Prompt-token count when the executor has a tokenizer; stub meanings vary.
     pub prompt_tokens: u32,
+    /// Generated-token count when measured; do not infer tokenizer usage for stubs.
     pub completion_tokens: u32,
     /// Time to first **generated** token (ms); `None` if no generation step.
     pub ttft_ms: Option<f64>,
+    /// Executor-reported prefill duration in milliseconds.
     pub prefill_ms: f64,
+    /// Executor-reported decode duration in milliseconds.
     pub decode_ms: f64,
+    /// Recorder wall-clock elapsed milliseconds at finish.
     pub total_ms: f64,
     /// Sum of phase times tagged [`ComputeDevice::Cpu`].
     pub cpu_time_ms: f64,
@@ -52,6 +57,10 @@ impl InferMetrics {
         self.cached_tokens = cached_tokens;
     }
 
+    /// Calculate rates when duration and token count are positive.
+    ///
+    /// Does not clear a previously supplied rate when its prerequisites become zero.
+    /// Use a fresh recorder/metrics value for each run.
     pub fn recompute_rates(&mut self) {
         if self.decode_ms > 0.0 && self.completion_tokens > 0 {
             self.decode_tokens_per_sec =
@@ -63,6 +72,7 @@ impl InferMetrics {
         }
     }
 
+    /// Add milliseconds to CPU/GPU totals; other categories do not add a total.
     pub fn add_phase_time(&mut self, device: ComputeDevice, duration_ms: f64) {
         match device {
             ComputeDevice::Cpu => self.cpu_time_ms += duration_ms,

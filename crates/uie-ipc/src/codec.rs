@@ -5,6 +5,11 @@ use crate::message::IpcMessage;
 /// Maximum frame size (64 MiB) to bound malicious clients.
 pub const MAX_FRAME_LEN: usize = 64 * 1024 * 1024;
 
+/// Serialize a message as u32 little-endian length + UTF-8 JSON.
+///
+/// Returns `Error::Io` for JSON serialization failure or a body over 64 MiB.
+/// The four-byte prefix is excluded from the limit; the full body is allocated
+/// before encoding checks its size.
 pub fn encode_frame(msg: &IpcMessage) -> Result<Vec<u8>> {
     let body = serde_json::to_vec(msg).map_err(|e| Error::Io(e.to_string()))?;
     if body.len() > MAX_FRAME_LEN {
@@ -16,6 +21,11 @@ pub fn encode_frame(msg: &IpcMessage) -> Result<Vec<u8>> {
     Ok(frame)
 }
 
+/// Decode exactly one complete frame.
+///
+/// Returns `Error::Io` for a short prefix, a body over 64 MiB, length mismatch,
+/// or invalid JSON/message fields. Trailing frames are rejected. This decodes
+/// structure only; tensor conversion and model validation happen later.
 pub fn decode_frame(frame: &[u8]) -> Result<IpcMessage> {
     if frame.len() < 4 {
         return Err(Error::Io("frame shorter than length prefix".into()));

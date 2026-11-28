@@ -13,7 +13,7 @@
 ## In plain terms
 
 1. Host adds UIE as a path or git-subtree dependency (`vendor/spiro` or workspace path).
-2. Host builds an [`Injector`](../../crates/uie-iv) from modules (host modules + UIE CI/live overrides).
+2. Host builds an [`Injector`](https://github.com/rl337/spiro/tree/main/crates/uie-iv) from modules (host modules + UIE CI/live overrides).
 3. Call sites use injected loaders / `TextEmbedder` / runtime—not `uie-serve` sockets.
 4. Normative rules: [in-process-host.md](../requirements/in-process-host.md) (HOST-01, HOST-02, HOST-05, HOST-06).
 
@@ -34,6 +34,11 @@
 - [Text embedding](../glossary.md#text-embedding)
 
 ## Acceptance notes
+
+- The [public API policy](../public-api.md) and [Rust host guide](../rust-api.md)
+  define the application/extension boundary. The `uie-iv` crate-level example
+  is executable with `cargo test --doc -p uie-iv`; the existing acceptance below
+  remains the behavior and observability check for this interface.
 
 - **Today (CI):** acceptance builds a host-shaped injector, resolves stub loaders + stub embedder, loads a `.stub` model, records story events + embed telemetry.
 - **Live:** covered by [US-036](./036-host-live-model-di.md); not required for CI green.

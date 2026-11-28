@@ -1,4 +1,4 @@
-//! Blank / deterministic [InferenceExecutor] stubs for UIE modalities (US-010–019, US-032).
+//! Blank / deterministic [`uie_core::InferenceExecutor`] stubs for UIE modalities (US-010–019, US-032).
 
 mod blanks;
 mod conventions;

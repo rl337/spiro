@@ -12,14 +12,14 @@
 
 ## In plain terms
 
-1. [`ExecutionRecorder`](../crates/uie-telemetry) times phases (`executor_infer`, `prefill`, `decode`, `ipc_hop`, …) and tags [`ComputeDevice`](../crates/uie-telemetry) (`cpu`, `gpu`, …).
-2. [`InferMetrics`](../crates/uie-telemetry) holds **TTFT**, **prefill/decode ms**, **tokens/sec**, and summed **CPU/GPU** phase time.
+1. [`ExecutionRecorder`](https://github.com/rl337/spiro/tree/main/crates/uie-telemetry) times phases (`executor_infer`, `prefill`, `decode`, `ipc_hop`, …) and tags [`ComputeDevice`](https://github.com/rl337/spiro/tree/main/crates/uie-telemetry) (`cpu`, `gpu`, …).
+2. [`InferMetrics`](https://github.com/rl337/spiro/tree/main/crates/uie-telemetry) holds **TTFT**, **prefill/decode ms**, **tokens/sec**, and summed **CPU/GPU** phase time.
 3. **`InferenceExecutor::infer` must take `&mut ExecutionRecorder`** — stubs record `stub_modality_*`, `stub_validate_inputs`, `stub_policy_infer`, fill TTFT-style **metrics**, tag **`user_story`**, and emit `uie_stub` tracing events; acceptance tests assert those fields.
-4. `InferenceRuntime::infer` always finishes a trace (see [`InferOutcome`](../crates/uie-core/src/infer.rs)).
+4. `InferenceRuntime::infer` always finishes a trace (see [`InferOutcome`](https://github.com/rl337/spiro/blob/main/crates/uie-core/src/infer.rs)).
 4. GGUF completion fills metrics from real generation ([US-010](./010-llm-text-completions.md)).
 5. IPC [`InferResult`](./020-inference-byte-channel.md) includes optional `trace` summary for clients.
 6. Set `UIE_TRACE_JSONL=/path/traces.jsonl` to append full JSON traces for offline analysis (Twitter thread spreadsheet fuel).
-7. Native loaders tag phases with [`ComputeDevice`](../../crates/uie-telemetry): ONNX is CPU-only; GGUF sets GPU metrics only when `UIE_GGUF_GPU=1`.
+7. Native loaders tag phases with [`ComputeDevice`](https://github.com/rl337/spiro/tree/main/crates/uie-telemetry): ONNX is CPU-only; GGUF sets GPU metrics only when `UIE_GGUF_GPU=1`.
 
 ## Related stories
 

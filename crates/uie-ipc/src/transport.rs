@@ -16,8 +16,14 @@ pub trait ByteChannel: Send {
         decode_frame(&self.recv_bytes()?)
     }
 
+    /// Send one complete frame including prefix, or return a transport error.
+    ///
+    /// Not supported by `InProcessChannel`, which only implements `roundtrip`.
     fn send_bytes(&mut self, frame: &[u8]) -> Result<()>;
 
+    /// Read one complete frame including prefix. May block without a timeout.
+    ///
+    /// Not supported by `InProcessChannel`; transport errors use core `Error::Io`.
     fn recv_bytes(&mut self) -> Result<Vec<u8>>;
 }
 
@@ -25,6 +31,10 @@ pub trait ByteChannel: Send {
 pub struct FramedTransport;
 
 impl FramedTransport {
+    /// Validate prefix/body bounds (64 MiB body max), then write all bytes.
+    ///
+    /// Returns `Error::Io` for invalid framing or write failure. No JSON validation
+    /// or deadline is applied; partial writes may have occurred before an error.
     pub fn write_frame(w: &mut impl std::io::Write, frame: &[u8]) -> Result<()> {
         if frame.len() < 4 {
             return Err(Error::Io("invalid frame".into()));
@@ -36,6 +46,10 @@ impl FramedTransport {
         w.write_all(frame).map_err(|e| Error::Io(e.to_string()))
     }
 
+    /// Read exactly one prefix and body, retaining the prefix in the returned bytes.
+    ///
+    /// Rejects a body over 64 MiB before allocating it. Returns `Error::Io` for EOF,
+    /// truncation, or I/O failure. No JSON validation or timeout is applied.
     pub fn read_frame(r: &mut impl std::io::Read) -> Result<Vec<u8>> {
         let mut len_buf = [0u8; 4];
         r.read_exact(&mut len_buf)

@@ -4,7 +4,7 @@ Every feature in UIE should have a **user story**: something a person can read w
 
 ## Story file layout
 
-Stories live under [`docs/stories/`](./stories/). Each file is named `NNN-short-slug.md` and starts with a stable ID:
+Stories live under [`docs/stories/`](./stories/README.md). Each file is named `NNN-short-slug.md` and starts with a stable ID:
 
 ```markdown
 # US-0NN: Human title
@@ -35,7 +35,7 @@ Use [30 Rock personas](./personas.md) in the *As a …* line (first name only, e
 ## Adding a story
 
 1. Pick the next `US-0NN` in [`stories/README.md`](./stories/README.md).
-2. Copy [`stories/_template.md`](./stories/_template.md).
+2. Copy [`stories/_template.md`](https://github.com/rl337/spiro/blob/main/docs/stories/_template.md).
 3. Add glossary entries for any new terms (one definition per anchor).
 4. Link the story from the README index and from related stories.
-5. Register acceptance paths in [`config/story_governance.yaml`](../config/story_governance.yaml).
+5. Register acceptance paths in [`config/story_governance.yaml`](https://github.com/rl337/spiro/blob/main/config/story_governance.yaml).

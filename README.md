@@ -1,3 +1,5 @@
+![Spiro — Universal Inference Engine](docs/_static/spiro-logo.svg)
+
 # spiro → Universal Inference Engine (UIE)
 
 This repository began as a small Python Spirograph generator (`spiro.py`). It is being evolved into a **universal inference engine** written in Rust, with the original drawing retained as a reference workload.
@@ -8,6 +10,12 @@ embedded performance** (WASM, Raspberry Pi–class ARM, tight RAM/CPU) over
 datacenter-only assumptions. See [`docs/mandate.md`](./docs/mandate.md).
 
 **Documentation:** user stories, [acceptance tests](./docs/acceptance-tests.md), and a glossary live in [`docs/`](./docs/README.md).
+
+The Sphinx site includes a [public API policy](./docs/public-api.md),
+[Rust host reference](./docs/rust-api.md), [IPC protocol](./docs/ipc-protocol.md),
+and generated [Python integration reference](./docs/api.md).
+See [building and publishing documentation](./docs/documentation.md) for local
+preview and GitHub Pages setup.
 
 ## Current layout
 

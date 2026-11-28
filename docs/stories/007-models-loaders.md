@@ -45,6 +45,11 @@ The [model loader registry](../glossary.md#model-loader-registry) on the [runtim
 
 ## Acceptance notes
 
+- The `uie-core` Rustdoc guide includes a complete teaching loader/executor and
+  error-path examples, exercised by `cargo test --doc -p uie-core`. Run the same
+  program with `cargo run -p uie-core --example identity`; it asserts output
+  values, named session binding, failure behavior, and recorded execution phases.
+
 - `ModelLoader`, `InferenceExecutor`, `IoSpec`, `ModelLoaderRegistry`, `ModelSource`.
 - `InferenceRuntime::with_loader` + `load_model`.
 - ONNX implementation tracked in [US-009](./009-onnx-mnist.md).

@@ -1,21 +1,35 @@
-//! Universal Inference Engine (UIE) — core abstractions.
-//!
-//! This crate defines a small, backend-agnostic stack for loading models,
-//! representing tensors, scheduling execution, and dispatching work to
-//! pluggable compute backends.
+#![doc = concat!(
+    include_str!("../README.md"),
+    "\n# Worked example: Load and execute a custom model\n\n```rust\n",
+    include_str!("../examples/identity.rs"),
+    "\n```\n",
+)]
+#![doc(test(attr(deny(warnings))))]
 
+/// Experimental accelerator selection/probes and deterministic test backends.
 pub mod accelerator;
+/// Backend extension contracts, device descriptions, and the reference CPU.
 pub mod backend;
+/// CPU capability dispatch policy and deterministic probes.
 pub mod capability;
+/// Low-level kept-completion cache/admission helpers; not a tensor Session.
 pub mod completion_session;
+/// Structured execution/loading/admission errors and the shared result alias.
 pub mod error;
+/// Successful inference outcomes and runtime execution plumbing.
 pub mod infer;
+/// Model metadata, positional I/O, loader registry, and executor extensions.
 pub mod model;
+/// Experimental graph-operation descriptors.
 pub mod ops;
+/// Explicit weight/context admission contracts and deterministic test providers.
 pub mod resource;
+/// Runtime ownership, model loading, and named tensor arenas.
 pub mod runtime;
+/// Contiguous immutable bytes, dimensions, scalar types, and borrowed views.
 pub mod tensor;
 
+/// Execution recorder/trace types reexported from `uie-telemetry`.
 pub mod telemetry {
     pub use uie_telemetry::*;
 }

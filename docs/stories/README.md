@@ -56,6 +56,7 @@ Sibling products (e.g. [weirdness](https://github.com/rl337/weirdness)) that emb
 | [US-022](./022-byte-channel-pipeline.md) | Multi-hop byte channel pipeline | Tracy, Pete | shipped |
 | [US-023](./023-inference-telemetry.md) | Execution telemetry (TTFT, throughput) | Pete, Jack | shipped |
 | [US-024](./024-dependency-injection.md) | Dependency injection (uie-iv / pyiv-style) | Jack, Pete | shipped |
+| [US-039](./039-named-dependency-bindings.md) | Named dependency bindings | Jack, Pete | shipped |
 | [US-026](./026-browser-wasm-inference.md) | Browser WASM inference (ONNX MNIST) | Pete, Liz | shipped |
 
 ## Edge resources & measurement (planned)
@@ -84,6 +85,7 @@ See [acceptance-tests.md](../acceptance-tests.md) and [contributing.md](../contr
 - **`uie-loader-onnx`, `uie-mnist`, `models/`:** US-009  
 - **Future loaders / demos:** US-010 – US-019, US-032  
 - **`uie-embeddings`:** US-033
+- **`uie-iv`:** US-024, US-039
 - **In-process hosts:** US-034 – US-036 ([requirements](../requirements/in-process-host.md))
 - **`uie-ipc`, `uie-serve`, `python/`:** US-020  
 - **`uie-catalog`, `config/model_roots.example.yaml`:** US-021  

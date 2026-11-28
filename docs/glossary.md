@@ -4,7 +4,7 @@ Alphabetical list of terms used in [user stories](./stories/README.md). Anchors 
 
 ---
 
-### Capability probe {#capability-probe}
+## Capability probe
 
 A **capability probe** detects CPU/GPU features (e.g. NEON, dot-product) before selecting an optimized kernel path, so missing features fall back or error explicitly instead of trapping ([US-029](./stories/029-capability-aware-kernels.md)).
 
@@ -12,7 +12,7 @@ A **capability probe** detects CPU/GPU features (e.g. NEON, dot-product) before 
 
 ---
 
-### Chatbot {#chatbot}
+## Chatbot
 
 A **chatbot** is an application that keeps conversation state and repeatedly asks a [large language model](#large-language-model) for the next [completion](#completion). In UIE, Liz’s target design binds `prompt` and history in a [session](#session) ([US-010](./stories/010-llm-text-completions.md)).
 
@@ -20,7 +20,7 @@ A **chatbot** is an application that keeps conversation state and repeatedly ask
 
 ---
 
-### Completion {#completion}
+## Completion
 
 A **completion** is the model-generated text that continues a [prompt](#prompt)—one assistant turn in a [chatbot](#chatbot). Completions are **text → text** [modality](#modality) output.
 
@@ -28,23 +28,23 @@ A **completion** is the model-generated text that continues a [prompt](#prompt)�
 
 ---
 
-### Composition root {#composition-root}
+## Composition root
 
-A **composition root** wires CI vs live dependencies through [`uie-iv`](../crates/uie-iv/README.md) modules (Guice / [pyiv](https://github.com/rl337/pyiv) style), instead of `if live` at each call site.
+A **composition root** wires CI vs live dependencies through [`uie-iv`](https://github.com/rl337/spiro/blob/main/crates/uie-iv/README.md) modules (Guice / [pyiv](https://github.com/rl337/pyiv) style), instead of `if live` at each call site.
 
 **See also:** [US-024](./stories/024-dependency-injection.md)
 
 ---
 
-### Execution trace {#execution-trace}
+## Execution trace
 
-An **execution trace** is a structured record of one inference run: phase timings, [`InferMetrics`](#infer-metrics) (TTFT, throughput), and CPU vs GPU time. Emitted by [`uie-telemetry`](../crates/uie-telemetry) and optional `UIE_TRACE_JSONL`.
+An **execution trace** is a structured record of one inference run: phase timings, [`InferMetrics`](#infer-metrics) (TTFT, throughput), and CPU vs GPU time. Emitted by [`uie-telemetry`](https://github.com/rl337/spiro/tree/main/crates/uie-telemetry) and optional `UIE_TRACE_JSONL`.
 
 **See also:** [US-023](./stories/023-inference-telemetry.md)
 
 ---
 
-### Inference state {#inference-state}
+## Inference state
 
 **Inference state** is the per-session working memory of a running model—typically KV cache, scratch, and related buffers—distinct from weight residency. Bounded by [US-027](./stories/027-bounded-inference-state.md). A kept GGUF completion holds one admission until the session closes ([US-037](./stories/037-kept-completion-context.md)).
 
@@ -52,7 +52,7 @@ An **execution trace** is a structured record of one inference run: phase timing
 
 ---
 
-### Prefix reuse {#prefix-reuse}
+## Prefix reuse
 
 **Prefix reuse** is decoding only the prompt tokens that are not already resident in a kept completion context. The match is an exact token prefix of that one sequence. A divergent prompt trims the cache back to the shared prefix. It is not a multi-tenant prefix cache ([US-037](./stories/037-kept-completion-context.md)).
 
@@ -60,7 +60,7 @@ An **execution trace** is a structured record of one inference run: phase timing
 
 ---
 
-### In-process host {#in-process-host}
+## In-process host
 
 An **in-process host** is a sibling product (e.g. weirdness) that depends on Spiro UIE crates inside its own binary—via path dependency or git subtree—and resolves loaders/embedders through a [composition root](#composition-root), instead of calling `uie-serve` or the [byte channel](#byte-channel) on the hot path ([US-034](./stories/034-in-process-host.md)).
 
@@ -68,7 +68,7 @@ An **in-process host** is a sibling product (e.g. weirdness) that depends on Spi
 
 ---
 
-### Infer metrics {#infer-metrics}
+## Infer metrics
 
 **Infer metrics** are aggregate numbers for a run: prompt/completion token counts, **time to first token (TTFT)**, prefill vs decode latency, tokens/sec, and summed time on CPU vs GPU. A kept completion also records the admitted context window, reused prefix tokens, tokens actually prefilled, and tokens left resident. **Accepted draft tokens** stay unknown until a drafter exists. Used to evaluate quantization, batching, and kernel swaps.
 
@@ -76,15 +76,15 @@ An **in-process host** is a sibling product (e.g. weirdness) that depends on Spi
 
 ---
 
-### Byte channel {#byte-channel}
+## Byte channel
 
-A **byte channel** is UIE’s transport for inference: clients and the engine exchange **length-prefixed JSON** frames carrying `infer` requests and tensor payloads. Implementations include in-process [`InProcessChannel`](../crates/uie-ipc) and Unix domain sockets via [`uie-serve`](../crates/uie-serve).
+A **byte channel** is UIE’s transport for inference: clients and the engine exchange **length-prefixed JSON** frames carrying `infer` requests and tensor payloads. Implementations include in-process [`InProcessChannel`](https://github.com/rl337/spiro/tree/main/crates/uie-ipc) and Unix domain sockets via [`uie-serve`](https://github.com/rl337/spiro/tree/main/crates/uie-serve).
 
 **See also:** [US-020](./stories/020-inference-byte-channel.md)
 
 ---
 
-### Benchmark bracket {#benchmark-bracket}
+## Benchmark bracket
 
 A **benchmark bracket** is a controlled **control / candidate / control** experiment pair used to decide whether an optimization is an eligible win, drift/inconclusive, or invalid ([US-028](./stories/028-constrained-benchmark-controls.md)).
 
@@ -92,7 +92,7 @@ A **benchmark bracket** is a controlled **control / candidate / control** experi
 
 ---
 
-### Backend {#backend}
+## Backend
 
 A **backend** is the piece that actually runs compute: it allocates memory and (eventually) executes individual operations. UIE talks to backends through a shared interface so the same [runtime](#inference-runtime) can target CPU or accelerators later.
 
@@ -100,7 +100,7 @@ A **backend** is the piece that actually runs compute: it allocates memory and (
 
 ---
 
-### CpuBackend {#cpubackend}
+## CpuBackend
 
 The **CPU backend** is the reference [backend](#backend) that runs on the host machine. It is always available and implements a small set of [operations](#operation) today (for example filling a [tensor](#tensor) with a constant).
 
@@ -108,7 +108,7 @@ The **CPU backend** is the reference [backend](#backend) that runs on the host m
 
 ---
 
-### NPU {#npu}
+## NPU
 
 An **NPU** (neural processing unit) is an on-device accelerator specialized for neural-net inference (distinct from a general GPU). UIE plans an NPU [backend](#backend) when hardware/SDK access exists ([US-031](./stories/031-npu-backend.md)).
 
@@ -116,7 +116,7 @@ An **NPU** (neural processing unit) is an on-device accelerator specialized for 
 
 ---
 
-### Diffusion model {#diffusion-model}
+## Diffusion model
 
 A **diffusion model** generates or edits images by gradually denoising latent noise, usually conditioned on text. UIE stories use it for [text-to-image](#text-to-image) and image-to-image ([US-012](./stories/012-diffusion-text-to-image.md), [US-019](./stories/019-image-to-image.md)).
 
@@ -124,7 +124,7 @@ A **diffusion model** generates or edits images by gradually denoising latent no
 
 ---
 
-### DataType {#datatype}
+## DataType
 
 A **data type** says how each element in a [tensor](#tensor) is stored: for example 32-bit floats (`F32`) or 8-bit bytes (`U8`). The type fixes the size of each element so shapes can be validated.
 
@@ -132,7 +132,7 @@ A **data type** says how each element in a [tensor](#tensor) is stored: for exam
 
 ---
 
-### Device {#device}
+## Device
 
 A **device** describes *where* a [backend](#backend) runs (host CPU vs a future GPU slot). Today UIE mostly uses the host CPU [device](#device).
 
@@ -140,7 +140,7 @@ A **device** describes *where* a [backend](#backend) runs (host CPU vs a future 
 
 ---
 
-### Execution plan {#execution-plan}
+## Execution plan
 
 An **execution plan** is an ordered list of [operations](#operation) the engine will run. Plan-based [models](#inference-model) expose a plan instead of a closed black box.
 
@@ -148,7 +148,7 @@ An **execution plan** is an ordered list of [operations](#operation) the engine 
 
 ---
 
-### Graph {#graph}
+## Graph
 
 A **graph** is a named bundle of inputs, outputs, and [operations](#operation). It can be turned into an [execution plan](#execution-plan) for the [runtime](#inference-runtime).
 
@@ -156,7 +156,7 @@ A **graph** is a named bundle of inputs, outputs, and [operations](#operation). 
 
 ---
 
-### Image-to-text {#image-to-text}
+## Image-to-text
 
 **Image-to-text** is the [modality](#modality) pair where an image [tensor](#tensor) goes in and descriptive text comes out (captioning, VQA). See [US-016](./stories/016-image-to-text.md).
 
@@ -164,7 +164,7 @@ A **graph** is a named bundle of inputs, outputs, and [operations](#operation). 
 
 ---
 
-### Inference executor {#inference-executor}
+## Inference executor
 
 An **inference executor** is a loaded [model](#inference-model) you can run end-to-end: hand it input [tensors](#tensor) and receive outputs (for example an ONNX network). This is the path used by [model loaders](#model-loader).
 
@@ -172,7 +172,7 @@ An **inference executor** is a loaded [model](#inference-model) you can run end-
 
 ---
 
-### Judge model {#judge-model}
+## Judge model
 
 A **judge model** scores, classifies, or critiques another model’s output—often **text → text** or **text → labels**. Used with generators in [US-011](./stories/011-judge-system-one-models.md).
 
@@ -180,7 +180,7 @@ A **judge model** scores, classifies, or critiques another model’s output—of
 
 ---
 
-### Inference model {#inference-model}
+## Inference model
 
 An **inference model** (plan-style) exposes metadata plus an [execution plan](#execution-plan) instead of a single `infer` call. Scaffold code still uses this for graph-first workflows.
 
@@ -188,7 +188,7 @@ An **inference model** (plan-style) exposes metadata plus an [execution plan](#e
 
 ---
 
-### Inference runtime {#inference-runtime}
+## Inference runtime
 
 The **inference runtime** is the front door: it owns the active [backend](#backend), registers [model loaders](#model-loader), creates [sessions](#session), and runs plans or direct inference.
 
@@ -196,7 +196,7 @@ The **inference runtime** is the front door: it owns the active [backend](#backe
 
 ---
 
-### Large language model {#large-language-model}
+## Large language model
 
 A **large language model** (LLM) predicts language from context—typically from [token](#token) sequences—and powers [completions](#completion) and [chatbots](#chatbot) ([US-010](./stories/010-llm-text-completions.md)).
 
@@ -204,7 +204,7 @@ A **large language model** (LLM) predicts language from context—typically from
 
 ---
 
-### Io spec {#io-spec}
+## Io spec
 
 An **I/O spec** names a model input or output: [tensor](#tensor) [shape](#shape), [data type](#datatype), and a label. Loaders use specs so callers know what to pass in.
 
@@ -212,7 +212,7 @@ An **I/O spec** names a model input or output: [tensor](#tensor) [shape](#shape)
 
 ---
 
-### Memory budget {#memory-budget}
+## Memory budget
 
 A **memory budget** is a configured capacity (often cgroup `memory.max` live, or a fake provider in CI) used to admit or reject model loads and to bound residency in the host cache ([US-025](./stories/025-bounded-model-admission.md)).
 
@@ -220,7 +220,7 @@ A **memory budget** is a configured capacity (often cgroup `memory.max` live, or
 
 ---
 
-### Model loader {#model-loader}
+## Model loader
 
 A **model loader** knows how to read a file format (for example `.onnx`) and produce an [inference executor](#inference-executor). The [runtime](#inference-runtime) picks the first loader that recognizes a path.
 
@@ -228,7 +228,7 @@ A **model loader** knows how to read a file format (for example `.onnx`) and pro
 
 ---
 
-### Modality {#modality}
+## Modality
 
 A **modality** is the kind of data at a model boundary: text, image, or audio (more later). Pairs like text → image are catalogued in [US-015](./stories/015-modality-catalog.md).
 
@@ -236,7 +236,7 @@ A **modality** is the kind of data at a model boundary: text, image, or audio (m
 
 ---
 
-### Multimodal {#multimodal}
+## Multimodal
 
 **Multimodal** models accept more than one [modality](#modality) per call—for example text plus image → text ([US-017](./stories/017-multimodal-text-image-to-text.md)).
 
@@ -244,7 +244,7 @@ A **modality** is the kind of data at a model boundary: text, image, or audio (m
 
 ---
 
-### Model registry {#model-registry}
+## Model registry
 
 The **model registry** is built at runtime by scanning [**model roots**](#model-root) (directories only). Each indexed file gets an id, format, and role (LLM GGUF, Comfy checkpoint, etc.). See [US-021](./stories/021-model-registry-scan.md).
 
@@ -252,7 +252,7 @@ The **model registry** is built at runtime by scanning [**model roots**](#model-
 
 ---
 
-### Model root {#model-root}
+## Model root
 
 A **model root** is a configured directory (LM Studio tree, Comfy `models/`, or generic) listed in `model_roots.yaml` without naming individual files.
 
@@ -260,7 +260,7 @@ A **model root** is a configured directory (LM Studio tree, Comfy `models/`, or 
 
 ---
 
-### Model loader registry {#model-loader-registry}
+## Model loader registry
 
 The **model loader registry** holds every registered loader. When you ask the [runtime](#inference-runtime) to open a file, it walks the registry until one loader claims the path.
 
@@ -268,7 +268,7 @@ The **model loader registry** holds every registered loader. When you ask the [r
 
 ---
 
-### Operation {#operation}
+## Operation
 
 An **operation** (op) is one step in a compute [graph](#graph): fill a buffer, apply a map, or a custom kernel. [Backends](#backend) implement ops; the CPU backend supports a minimal set while the graph executor matures.
 
@@ -276,7 +276,7 @@ An **operation** (op) is one step in a compute [graph](#graph): fill a buffer, a
 
 ---
 
-### Prompt {#prompt}
+## Prompt
 
 A **prompt** is the input text (or [token](#token) sequence) you give an LLM or diffusion conditioner before generation. Chatbots append history to the prompt each turn.
 
@@ -284,7 +284,7 @@ A **prompt** is the input text (or [token](#token) sequence) you give an LLM or 
 
 ---
 
-### Session {#session}
+## Session
 
 A **session** is a workspace for one run: named [tensors](#tensor) bound to strings (like `"canvas"` or `"input"`). The [runtime](#inference-runtime) can read and write those bindings as ops or models execute.
 
@@ -292,7 +292,7 @@ A **session** is a workspace for one run: named [tensors](#tensor) bound to stri
 
 ---
 
-### Stub model {#stub-model}
+## Stub model
 
 A **stub model** is a deterministic stand-in for real weights (`.stub` modalities or `StubTextEmbedder`) used in CI and host tests. Stub ids are stable and must not be advertised as live reference model ids ([US-035](./stories/035-host-stub-bindings.md)).
 
@@ -300,7 +300,7 @@ A **stub model** is a deterministic stand-in for real weights (`.stub` modalitie
 
 ---
 
-### Speech-to-text {#speech-to-text}
+## Speech-to-text
 
 **Speech-to-text** (audio-to-text, ASR) turns audio [tensors](#tensor) into transcripts. See [US-013](./stories/013-speech-to-text.md).
 
@@ -308,7 +308,7 @@ A **stub model** is a deterministic stand-in for real weights (`.stub` modalitie
 
 ---
 
-### Shape {#shape}
+## Shape
 
 A **shape** is the list of dimensions for a [tensor](#tensor), such as `[2048, 2048, 3]` for an RGB image or `[1, 1, 28, 28]` for MNIST. Rank is the number of dimensions; element count is their product.
 
@@ -316,7 +316,7 @@ A **shape** is the list of dimensions for a [tensor](#tensor), such as `[2048, 2
 
 ---
 
-### System-one model {#system-one-model}
+## System-one model
 
 A **system-one model** is the deliberate “second pass” in a two-stage setup—often a [judge model](#judge-model) that reviews a fast draft ([US-011](./stories/011-judge-system-one-models.md)).
 
@@ -324,7 +324,7 @@ A **system-one model** is the deliberate “second pass” in a two-stage setup�
 
 ---
 
-### Text embedding {#text-embedding}
+## Text embedding
 
 A **text embedding** maps a UTF-8 string to a fixed-length L2-normalized `f32` vector for similarity search. UIE exposes this as an in-process library ([US-033](./stories/033-text-embeddings.md)) for hosts such as weirdness; CI uses a deterministic stub, not a hash-fallback on load failure.
 
@@ -332,7 +332,7 @@ A **text embedding** maps a UTF-8 string to a fixed-length L2-normalized `f32` v
 
 ---
 
-### Text-to-image {#text-to-image}
+## Text-to-image
 
 **Text-to-image** maps a text [prompt](#prompt) to an image [tensor](#tensor), usually via a [diffusion model](#diffusion-model) ([US-012](./stories/012-diffusion-text-to-image.md)).
 
@@ -340,7 +340,7 @@ A **text embedding** maps a UTF-8 string to a fixed-length L2-normalized `f32` v
 
 ---
 
-### Text-to-speech {#text-to-speech}
+## Text-to-speech
 
 **Text-to-speech** (text-to-audio) synthesizes waveform or mel outputs from written text ([US-014](./stories/014-text-to-speech.md)).
 
@@ -348,7 +348,7 @@ A **text embedding** maps a UTF-8 string to a fixed-length L2-normalized `f32` v
 
 ---
 
-### Tensor {#tensor}
+## Tensor
 
 A **tensor** is typed, shaped data: bytes in memory plus [shape](#shape) and [data type](#datatype). Everything you feed into UIE—or save from a demo—flows through tensors.
 
@@ -356,7 +356,7 @@ A **tensor** is typed, shaped data: bytes in memory plus [shape](#shape) and [da
 
 ---
 
-### Token {#token}
+## Token
 
 A **token** is a chunk of text the LLM reads or writes internally. Prompts and [completions](#completion) are usually tokenized before [inference](#inference-runtime).
 
@@ -364,13 +364,13 @@ A **token** is a chunk of text the LLM reads or writes internally. Prompts and [
 
 ---
 
-### Composition root (uie-iv) {#composition-root-uie-iv}
+## Composition root (uie-iv)
 
-A **composition root** binds CI vs live implementations through [`uie-iv`](../crates/uie-iv/README.md) modules (analogous to [pyiv](https://github.com/rl337/pyiv)), replacing scattered environment conditionals.
+A **composition root** binds CI vs live implementations through [`uie-iv`](https://github.com/rl337/spiro/blob/main/crates/uie-iv/README.md) modules (analogous to [pyiv](https://github.com/rl337/pyiv)), replacing scattered environment conditionals.
 
 **See also:** [US-024](./stories/024-dependency-injection.md)
 
-## UIE {#uie}
+## UIE
 
 **UIE** (Universal Inference Engine) is the Rust workspace in this repo: shared core (`uie-core`), demos (`uie-spiro`, `uie-mnist`), loaders, IPC/serve, and WASM surfaces. The [mandate](./mandate.md) is good inference **at any scale**; when designs must compromise, prefer **edge and embedded** performance.
 
@@ -378,7 +378,7 @@ A **composition root** binds CI vs live implementations through [`uie-iv`](../cr
 
 ---
 
-### Edge compute {#edge-compute}
+## Edge compute
 
 **Edge compute** here means inference on resource-constrained hosts close to the user or device—e.g. Raspberry Pi–class ARM boards, containers with tight cgroup limits, and **embedded WASM** in the browser. It is not a separate product track: it is the **compromise direction** when any-scale designs must choose (see [mandate](./mandate.md)).
 
@@ -386,8 +386,18 @@ A **composition root** binds CI vs live implementations through [`uie-iv`](../cr
 
 ---
 
-### Workload {#workload}
+## Workload
 
 A **workload** is any program UIE runs: a classic demo like the Spirograph, or a neural [model](#inference-model). Workloads help prove the engine pieces fit together.
 
 **See also:** [US-008](./stories/008-spiro-demo.md)
+
+
+## Named binding
+
+A **named binding** associates one exact service type and qualifier (`Default`,
+`Ci`, `Live`, or `Serve`) with a shared provider in `uie-iv`. A typed `Key<T>`
+selects it through `Injector::get`. Names coexist in one graph; missing names
+return an error instead of falling back to the default.
+
+**See also:** [US-039](./stories/039-named-dependency-bindings.md), [US-024](./stories/024-dependency-injection.md)

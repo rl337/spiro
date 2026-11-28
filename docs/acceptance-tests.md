@@ -1,10 +1,10 @@
 # Acceptance tests
 
-Every [user story](./stories/README.md) (`US-0NN`) must have at least one automated acceptance test **with a telemetry or event-capture assertion** relevant to that story. Check-ins must cite `US-0NN` in commit messages when touching product paths (see [contributing.md](./contributing.md)). Agents follow [.cursor/skills/uie-user-stories/SKILL.md](../.cursor/skills/uie-user-stories/SKILL.md).
+Every [user story](./stories/README.md) (`US-0NN`) must have at least one automated acceptance test **with a telemetry or event-capture assertion** relevant to that story. Check-ins must cite `US-0NN` in commit messages when touching product paths (see [contributing.md](./contributing.md)). Agents follow [.cursor/skills/uie-user-stories/SKILL.md](https://github.com/rl337/spiro/blob/main/.cursor/skills/uie-user-stories/SKILL.md).
 
-CI runs [`scripts/verify-story-governance.py`](../scripts/verify-story-governance.py) against [`config/story_governance.yaml`](../config/story_governance.yaml).
+CI runs [`scripts/verify-story-governance.py`](https://github.com/rl337/spiro/blob/main/scripts/verify-story-governance.py) against [`config/story_governance.yaml`](https://github.com/rl337/spiro/blob/main/config/story_governance.yaml).
 
-### Observability in acceptance tests
+## Observability in acceptance tests
 
 | Kind | When | Helpers |
 |------|------|---------|
@@ -30,11 +30,11 @@ Scripts:
 ./scripts/acceptance-live.sh        # laptop / nightly (--features live-onnx when ONNX builds)
 ```
 
-Example env: [`.env.example`](../.env.example) → copy to gitignored `.env` (loaded by `scripts/load-dotenv.sh`).
+Example env: [`.env.example`](https://github.com/rl337/spiro/blob/main/.env.example) → copy to gitignored `.env` (loaded by `scripts/load-dotenv.sh`).
 
 ### CI (GitHub)
 
-[`.github/workflows/uie-acceptance-ci.yml`](../.github/workflows/uie-acceptance-ci.yml) sets `UIE_ACCEPTANCE_MODE=ci` and runs `acceptance-ci.sh`.
+[`.github/workflows/uie-acceptance-ci.yml`](https://github.com/rl337/spiro/blob/main/.github/workflows/uie-acceptance-ci.yml) sets `UIE_ACCEPTANCE_MODE=ci` and runs `acceptance-ci.sh`.
 
 ### Live on your laptop
 
@@ -112,6 +112,7 @@ UIE_ACCEPTANCE_MODE=live cargo test -p uie-acceptance
 | US-036 | `us_036_host_live_model_di.rs` | — | live override contract; weights gated |
 | US-037 | `us_037_kept_context.rs` | `live_us_037_kept_gguf_context` (`gguf`) | one admission, prefix reuse, draft tokens unknown |
 | US-038 | `us_038_connection_state.rs` | — | injected state budget; release when the connection ends |
+| US-039 | `us_039_named_bindings.rs` | — | named resolution, default compatibility, isolated overrides, missing keys |
 
 Additional crate tests (also cited in stories):
 

@@ -1,4 +1,11 @@
-//! Built-in modules (pyiv ``Config`` subclasses).
+//! Ready-made bootstrap and override modules.
+//!
+//! Install an environment module once at the composition root, then explicit
+//! overrides in order. Tests normally start with [`OverrideCiModule`] directly.
+//! Environment modules use `bind_*` and currently discard duplicate errors:
+//! prior values win for occupied slots while unoccupied slots are filled. They
+//! are not a transactional replacement of an existing graph. Override modules
+//! change only their documented slots; optional defaults are resolved afterwards.
 
 use std::sync::Arc;
 
@@ -16,7 +23,11 @@ use crate::uie::profile::{
     acceptance_mode_from_env, profile_for_mode, serve_loader_mode_from_env, AcceptanceMode,
 };
 
-/// Binds CI vs live from `UIE_ACCEPTANCE_MODE` + matching loader chain.
+/// Bind acceptance profile/loaders from `UIE_ACCEPTANCE_MODE` at installation.
+///
+/// Also binds unlimited weight/context budgets, an empty accelerator probe, and
+/// a CI stub embedder. Existing bindings are retained (duplicate errors are
+/// discarded). Live mode affects loaders, not the embedding provider.
 pub struct AcceptanceEnvModule;
 
 impl Module for AcceptanceEnvModule {
@@ -36,7 +47,11 @@ impl Module for AcceptanceEnvModule {
     }
 }
 
-/// Binds `uie-serve` loaders from `UIE_SERVE_PROFILE`.
+/// Bind server loaders from `UIE_SERVE_PROFILE` and a CI acceptance profile.
+///
+/// Also binds unlimited weight/context budgets, an empty accelerator probe, and
+/// a CI stub embedder. Existing bindings are retained. It does not inspect
+/// `UIE_ACCEPTANCE_MODE`, start a socket server, or load a model.
 pub struct ServeEnvModule;
 
 impl Module for ServeEnvModule {
@@ -53,7 +68,11 @@ impl Module for ServeEnvModule {
     }
 }
 
-/// Test override: force live profile without mutating env.
+/// Replace the acceptance profile and loader set with their live providers.
+///
+/// Other bindings, including a previously installed embedder, are retained.
+/// With no compiled live-loader features the returned chain is still stub-only.
+/// There is no environment mutation, probing, or automatic live embedding.
 pub struct OverrideLiveModule;
 
 impl Module for OverrideLiveModule {
@@ -63,7 +82,11 @@ impl Module for OverrideLiveModule {
     }
 }
 
-/// Test override: force CI stub profile.
+/// Replace acceptance profile, loader set, and embedder with CI stubs.
+///
+/// Can be the first module: it supplies both required bindings. Leaves existing
+/// memory/context budgets and accelerator probe unchanged. Use it for tests
+/// instead of mutating environment variables.
 pub struct OverrideCiModule;
 
 impl Module for OverrideCiModule {
@@ -76,6 +99,7 @@ impl Module for OverrideCiModule {
 
 /// Test override: fixed-capacity fake memory budget (US-025).
 pub struct OverrideFakeMemoryBudgetModule {
+    /// Capacity in bytes for a deterministic fake; not a live system-memory probe.
     pub capacity: u64,
 }
 
@@ -87,7 +111,9 @@ impl Module for OverrideFakeMemoryBudgetModule {
 
 /// Test override: fixed context-token fake state budget (US-027).
 pub struct OverrideFakeInferenceStateBudgetModule {
+    /// Maximum prompt + generation span in tokens for the fake provider.
     pub max_context_tokens: u32,
+    /// Offer a smaller context instead of hard refusal when the prompt itself fits.
     pub allow_negotiate: bool,
 }
 
@@ -104,6 +130,7 @@ impl Module for OverrideFakeInferenceStateBudgetModule {
 
 /// Test override: fake accelerator presence (US-030 / US-031).
 pub struct OverrideFakeAcceleratorProbeModule {
+    /// Reported test accelerator kinds; does not create real hardware execution.
     pub kinds: Vec<AcceleratorKind>,
 }
 

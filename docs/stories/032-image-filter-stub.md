@@ -28,7 +28,7 @@
 ## Terms used
 
 - [Tensor](../glossary.md#tensor)
-- [Stub](../glossary.md#stub) (if present)
+- [Stub](../glossary.md#stub-model) (if present)
 - [Edge compute](../glossary.md#edge-compute)
 
 ## Acceptance notes

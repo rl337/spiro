@@ -1,3 +1,8 @@
+//! UIE-specific provider contracts, bootstrap policies, and built-in modules.
+//!
+//! Applications compose these through [`crate::Injector`]; optional Cargo
+//! features enable live implementations, not a different DI container.
+
 pub mod loaders;
 pub mod modules;
 pub mod profile;

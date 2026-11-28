@@ -46,7 +46,7 @@ cargo run -p uie-e2e --features spiro-chain -- run vl_cat_chat
 | `list-models` | Print **discovered models** from roots (+ mock overlay by default) |
 | `run <pattern>` | Run every scenario whose **name** matches `pattern` (exact or glob `*`, `?`) |
 
-Mock stubs under `models/mock/` are merged by [`TestModelDetector`](../../crates/uie-catalog/src/detector.rs) (LM Studio + Comfy layouts). Disable with `UIE_E2E_MOCK_MODELS=0` or `list-models --no-mock`.
+Mock stubs under `models/mock/` are merged by [`TestModelDetector`](https://github.com/rl337/spiro/blob/main/crates/uie-catalog/src/detector.rs) (LM Studio + Comfy layouts). Disable with `UIE_E2E_MOCK_MODELS=0` or `list-models --no-mock`.
 
 ```bash
 cargo run -p uie-e2e -- list-models

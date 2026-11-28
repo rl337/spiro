@@ -37,7 +37,7 @@
 
 ## Acceptance notes
 
-- **Today (CI):** `uie_telemetry::evaluate_aba` — frozen [`WorkloadFingerprint`](../../crates/uie-telemetry/src/bracket.rs); control/candidate/control; 100/108/110 → `DriftInconclusive`; stable controls + clear lift → `EligibleWin`; missing rates → `Incomplete` (not zero); usage tokens ignore chunk counts; negative controls block promotion.
+- **Today (CI):** `uie_telemetry::evaluate_aba` — frozen [`WorkloadFingerprint`](https://github.com/rl337/spiro/blob/main/crates/uie-telemetry/src/bracket.rs); control/candidate/control; 100/108/110 → `DriftInconclusive`; stable controls + clear lift → `EligibleWin`; missing rates → `Incomplete` (not zero); usage tokens ignore chunk counts; negative controls block promotion.
 - **Live (future):** interleaved A/B/A on ARM64 containers; median + spread; no universal speed threshold until baselines exist.
 
 ## Acceptance tests

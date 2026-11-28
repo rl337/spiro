@@ -26,7 +26,7 @@ The hot path MUST NOT require a Unix socket, HTTP inference server, or `InProces
 
 ### HOST-02: Composition root in the host
 
-The host binary (or its test harness) MUST build an [`Injector`](../../crates/uie-iv/src/injector.rs) from modules. Host-specific knobs (data dir, embedding model path, API keys for non-UIE backends) stay on **host** injectables; UIE knobs stay on UIE injectables ([DI-01](./dependency-injection.md), [DI-05](./dependency-injection.md)).
+The host binary (or its test harness) MUST build an [`Injector`](https://github.com/rl337/spiro/blob/main/crates/uie-iv/src/injector.rs) from modules. Host-specific knobs (data dir, embedding model path, API keys for non-UIE backends) stay on **host** injectables; UIE knobs stay on UIE injectables ([DI-01](./dependency-injection.md), [DI-05](./dependency-injection.md)).
 
 Hosts MUST NOT read `UIE_*` outside `uie-iv` modules. Prefer host modules that call `OverrideCiModule` / `OverrideLiveModule` or bind a dedicated loader set / embedder.
 

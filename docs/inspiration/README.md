@@ -12,7 +12,7 @@ Because this repository is public, every entry uses only Trouble's **public** fa
 | [trouble-edge-inference-2026-11-24.md](./trouble-edge-inference-2026-11-24.md) | Edge / Pi-first research → promoted to US-025 / 027 / 028 / 029 |
 | [trouble-measurement-controls-2026-11-24.md](./trouble-measurement-controls-2026-11-24.md) | Measurement-validity notes folded into [US-028](../stories/028-constrained-benchmark-controls.md) |
 | [implementation-plan-edge-2026-11-24.md](./implementation-plan-edge-2026-11-24.md) | Phased implementation plan for those stories |
-| [`sources/`](./sources/) | Machine-readable ingest records (post ids scanned vs kept) |
+| [`sources/`](https://github.com/rl337/spiro/tree/main/docs/inspiration/sources) | Machine-readable ingest records (post ids scanned vs kept) |
 
 Read order: **implementation plan** → **edge + measurement provenance** → **technique backlog**.
 

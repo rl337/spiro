@@ -5,6 +5,8 @@ fixtures/lmstudio/**/*.gguf
 output.jpg
 __pycache__/
 *.pyc
+/docs/_build/
+/.venv-docs/
 /fixtures/comfy-shared/
 /config/comfy_workflows/qwen_image_api.json
 /config/comfy_workflows/qwen_image_patches.json

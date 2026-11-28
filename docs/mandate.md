@@ -54,4 +54,4 @@ Edge resource stories ([US-025](./stories/025-bounded-model-admission.md)–[US-
 
 - [US-001 — Why UIE exists](./stories/001-why-uie.md)
 - [Implementation plan (edge stories)](./inspiration/implementation-plan-edge-2026-11-24.md)
-- Root [README](../README.md)
+- Root [README](https://github.com/rl337/spiro/blob/main/README.md)

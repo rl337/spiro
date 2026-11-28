@@ -12,7 +12,7 @@
 
 ## In plain terms
 
-1. [`uie-iv`](../../crates/uie-iv/README.md) mirrors [rl337/pyiv](https://github.com/rl337/pyiv): `Module` → `Binder` → `Injector`.
+1. [`uie-iv`](https://github.com/rl337/spiro/blob/main/crates/uie-iv/README.md) mirrors [rl337/pyiv](https://github.com/rl337/pyiv): `Module` → `Binder` → `Injector`.
 2. `AcceptanceEnvModule` reads `UIE_ACCEPTANCE_MODE` and binds `CiAcceptanceProfile` + `StubOnlyLoaderSet`, or live profile + `LiveLoaderSet`.
 3. `ServeEnvModule` reads `UIE_SERVE_PROFILE` for `uie-serve`.
 4. Tests override with `OverrideCiModule` / `OverrideLiveModule` (pyiv test doubles).
@@ -23,11 +23,17 @@ Normative DI-first rules: [`docs/requirements/dependency-injection.md`](../requi
 
 ## Related stories
 
+- [US-039](./039-named-dependency-bindings.md) — named service resolution
 - [US-007](./007-models-loaders.md) — loader chain
 - [US-020](./020-inference-byte-channel.md) — `uie-serve` host
 - [acceptance-tests.md](../acceptance-tests.md) — CI vs live modes
 
 ## Acceptance notes
+
+- The `uie-iv` README is also its Rustdoc crate guide. It defines the typed and named
+  provider APIs, defaults, bind/override behavior, and module-install limitations.
+  Executable examples run with `cargo test --doc -p uie-iv`; the full composition
+  program also runs with `cargo run -p uie-iv --example compose` and checks traces.
 
 - `cargo test -p uie-iv`
 - `cargo test -p uie-acceptance --test us_024_dependency_injection`

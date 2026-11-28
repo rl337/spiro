@@ -18,7 +18,7 @@
 4. LM Studio layout yields `ModelRole::Llm`; mock LM roots also index `.stub` as `Llm`.
 5. Comfy folders map to `checkpoints`, `vae`, `text_encoders`, …
 6. Each file gets a stable id: `{root_id}:{relative/path}`.
-7. Spiro / `uie-serve` resolve `registry_id` → absolute path for [loaders](./007-models-loaders.md); stub paths load via [`load_executor_for_entry`](../../crates/uie-catalog/src/executor.rs).
+7. Spiro / `uie-serve` resolve `registry_id` → absolute path for [loaders](./007-models-loaders.md); stub paths load via [`load_executor_for_entry`](https://github.com/rl337/spiro/blob/main/crates/uie-catalog/src/executor.rs).
 
 ## Related stories
 

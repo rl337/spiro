@@ -5,7 +5,7 @@ Run a **Qwen3 ~2B** instruct GGUF from LM Studio (or any tree under `SPIRO_MODEL
 ## Prerequisites
 
 - Rust **1.96+** (`rust-toolchain.toml`)
-- Linux/macOS: **g++/build-essential** (see [`scripts/build-gguf.sh`](../../scripts/build-gguf.sh))
+- Linux/macOS: **g++/build-essential** (see [`scripts/build-gguf.sh`](https://github.com/rl337/spiro/blob/main/scripts/build-gguf.sh))
 - A local **Qwen3 2B** (or 1.7B/2.x) **GGUF** — e.g. download in [LM Studio](https://lmstudio.ai/) into `~/.lmstudio/models/`
 
 ## One-time setup
