@@ -47,5 +47,5 @@ Use [US-015 — Modality catalog](./stories/015-modality-catalog.md) as the hub,
 | `crates/uie-core` | US-002 – US-007 |
 | `crates/uie-spiro` | US-008 |
 | `crates/uie-loader-onnx`, `crates/uie-mnist` | US-009 |
-| `spiro.py` | US-008 (original reference) |
+| `python/src/spiro/spirograph.py` | US-008 (original reference) |
 | (planned) | US-010 – US-019 modality stories |

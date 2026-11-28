@@ -1,6 +1,6 @@
 [package]
 name = "uie-spiro"
-description = "Spirograph demo workload for uie-core (migrated from spiro.py)"
+description = "Spirograph demo workload for uie-core (Python reference: spiro.spirograph)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

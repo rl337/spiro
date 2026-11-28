@@ -10,9 +10,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = {
-    "python/uie_client.py": ["encode_frame", "read_frame", "roundtrip"],
-    "python/lmstudio_client.py": ["LmStudioConfig", "chat", "health_check"],
-    "python/comfy_client.py": [
+    "python/src/spiro/spirograph.py": ["spiro", "render"],
+    "python/src/spiro/uie_client.py": ["encode_frame", "read_frame", "roundtrip"],
+    "python/src/spiro/lmstudio_client.py": ["LmStudioConfig", "chat", "health_check"],
+    "python/src/spiro/comfy_client.py": [
         "ComfyConfig",
         "load_workflow",
         "apply_patches",

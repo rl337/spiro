@@ -21,7 +21,7 @@ jobs:
           cache-dependency-path: docs/requirements.txt
       - uses: dtolnay/rust-toolchain@1.96.0
       - name: Install documentation dependencies
-        run: python -m pip install -r docs/requirements.txt
+        run: python -m pip install . -r docs/requirements.txt
       - name: Build documentation and run API examples (warnings are errors)
         run: bash scripts/build-docs.sh
       - name: Upload Pages artifact

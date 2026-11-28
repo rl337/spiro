@@ -1,10 +1,5 @@
 """Sphinx configuration for the Spiro / UIE documentation."""
 
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 project = "Spiro · UIE"
 author = "Spiro contributors"
 extensions = [

@@ -1,4 +1,4 @@
-//! Spirograph curve tracer — logic migrated from `spiro.py`.
+//! Spirograph curve tracer — logic migrated from `spiro.spirograph`.
 //!
 //! The original script maintains a 2048×2048 RGB buffer and iteratively plots
 //! hypocycloid/epicycloid points until the path repeats. Here that buffer is a

@@ -32,6 +32,6 @@
 | Runner | Path | Command |
 |--------|------|---------|
 | Rust | `crates/uie-acceptance/tests/us_0NN_slug.rs` | `cargo test -p uie-acceptance --test us_0NN_slug` |
-| Python | `python/acceptance/test_us_0NN_slug.py` | `python3 -m unittest python.acceptance.test_us_0NN_slug` |
+| Python | `python/acceptance/test_us_0NN_slug.py` | `python3 -m unittest discover -s python/acceptance -p test_us_0NN_slug.py -v` |
 
 **Observability:** document which trace phases or `StoryEventLog` events this test asserts (required for CI).

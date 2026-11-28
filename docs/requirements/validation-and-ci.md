@@ -22,6 +22,11 @@ Python under `python/` MUST pass `ruff check` and `ruff format --check` via
 [`scripts/python-static-check.sh`](https://github.com/rl337/spiro/blob/main/scripts/python-static-check.sh)
 (config: [`pyproject.toml`](https://github.com/rl337/spiro/blob/main/pyproject.toml)).
 
+The Python CI job also builds the `spiro-python` wheel and runs
+`scripts/check-python-package.py`: only `spiro` is packaged, and clients and CLI
+entry points work outside the checkout. Acceptance and Sphinx environments
+install the package before running; imports must not depend on `sys.path` hacks.
+
 ### VAL-03: Acceptance and governance
 
 [`scripts/acceptance-ci.sh`](https://github.com/rl337/spiro/blob/main/scripts/acceptance-ci.sh) runs story governance,

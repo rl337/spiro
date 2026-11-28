@@ -61,17 +61,27 @@ UIE_ACCEPTANCE_MODE=live cargo test -p uie-acceptance --features live-onnx --tes
 ```bash
 # CI
 cargo test -p uie-acceptance
+python3 -m pip install -e .   # in an activated virtual environment
+cargo build -p uie-serve     # required for socket tests; do not rely on skips
 python3 -m unittest discover -s python/acceptance -v
 
 # Live (Rust)
 UIE_ACCEPTANCE_MODE=live cargo test -p uie-acceptance
 ```
 
+Python tests import installed `spiro.*` clients; `python/acceptance/` is a test
+directory, not a shipped package. For an isolated wheel and CLI check:
+
+```bash
+python3 -m pip install build
+python3 scripts/check-python-package.py
+```
+
 ## Index
 
 | Story | CI (stub) | Live | Python |
 |-------|-----------|------|--------|
-| US-001–008 | `us_001` … `us_008` | — | — |
+| US-001–008 | `us_001` … `us_008` | — | US-008 curve parity: `test_us_008_spirograph.py` |
 | US-009 | `us_009` fixture | `live_us_009_mnist_onnx_infer` (`live-onnx`) | — |
 | US-009 (native) | — | — | `native-compile.yml` → `cargo test -p uie-mnist mnist_inference_digit_one` |
 | US-015 | `us_015_modality_catalog` | — | — |

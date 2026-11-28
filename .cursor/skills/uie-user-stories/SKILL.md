@@ -44,7 +44,7 @@ After **Acceptance notes**, include:
 | Runner | Path | Command |
 |--------|------|---------|
 | Rust | `crates/uie-acceptance/tests/us_0NN_foo.rs` | `cargo test -p uie-acceptance --test us_0NN_foo` |
-| Python | `python/acceptance/test_us_0NN_foo.py` | `python3 -m unittest python.acceptance.test_us_0NN_foo` |
+| Python | `python/acceptance/test_us_0NN_foo.py` | `python3 -m unittest discover -s python/acceptance -p test_us_0NN_foo.py -v` |
 ```
 
 Note the **Observability** column expectation in [acceptance-tests.md](../../docs/acceptance-tests.md).

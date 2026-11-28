@@ -14,10 +14,9 @@ import time
 import unittest
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent.parent
-sys.path.insert(0, str(REPO / "python"))
+from spiro.uie_client import UIE_PROTOCOL_VERSION, roundtrip
 
-from uie_client import UIE_PROTOCOL_VERSION, roundtrip  # noqa: E402
+REPO = Path(__file__).resolve().parent.parent.parent
 
 
 def acceptance_mode() -> str:
@@ -105,6 +104,26 @@ class Us020IpcAcceptance(unittest.TestCase):
         trace = result.get("trace")
         self.assertIsNotNone(trace, "US-020: infer_result must include trace")
         assert_ipc_infer_has_trace(trace, "US-020")
+
+        # Installed module CLI works from outside the checkout with an explicit --repo.
+        with tempfile.TemporaryDirectory() as cwd:
+            cli = subprocess.run(
+                [
+                    sys.executable,
+                    "-I",
+                    "-m",
+                    "spiro.uie_client",
+                    "--socket",
+                    self.sock_path,
+                    "--repo",
+                    str(REPO),
+                ],
+                cwd=cwd,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertIn("infer_result", cli.stdout)
 
 
 def assert_ipc_infer_has_trace(trace: dict, story_id: str) -> None:

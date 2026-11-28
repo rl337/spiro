@@ -12,6 +12,9 @@ Multi-modality **local** path: **text→image** (Comfy / US-012) then **image→
 
 ## Prerequisites
 
+- Activate a Python virtual environment and run `python3 -m pip install -e .`
+  from the repository root ([Python clients](../api.md#install-and-import)).
+  The scripts import the installed `spiro.comfy_client` and `spiro.lmstudio_client`.
 - ComfyUI running: `http://127.0.0.1:8188` (or `COMFYUI_URL`)
 - Qwen-Image checkpoints under `~/ComfyUI-Shared/models` (see Comfy Qwen-Image tutorial)
 - LM Studio **local server** on port **1234** with a **vision** model loaded

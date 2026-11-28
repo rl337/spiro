@@ -12,7 +12,7 @@
 
 ## In plain terms
 
-This repo began as `spiro.py`, which fills a big pixel grid and saves a JPEG. UIE keeps that idea—**compute writes into a buffer**—and generalizes it into a small engine:
+This repo began as `spiro.spirograph`, which fills a big pixel grid and saves a JPEG. UIE keeps that idea—**compute writes into a buffer**—and generalizes it into a small engine:
 
 1. Data lives in [tensors](./002-tensors.md).
 2. A [backend](../glossary.md#backend) runs the math.

@@ -78,9 +78,10 @@ for a general-purpose, production SDK:
 
 - **IPC v1:** `uie_ipc` wire messages, framing, channels, and `InferenceEngineHost`.
   Intended for trusted local processes; [protocol and lifecycle](ipc-protocol.md).
-- **Python socket helpers:** `python.uie_client.encode_frame`, `read_frame`,
+- **Python socket helpers:** `spiro.uie_client.encode_frame`, `read_frame`,
   `roundtrip`, and `UIE_PROTOCOL_VERSION`. Low-level dictionaries, blocking I/O,
   and a new connection per request; no Python binding to the in-process engine.
+  Install the `spiro-python` distribution; see the [import migration guide](api.md#install-and-import).
 - **External service adapters:** explicitly listed LM Studio and ComfyUI helpers
   in the [Python reference](api.md). They call those services, not UIE's runtime,
   and do not define a UIE-hosted HTTP/OpenAI API.

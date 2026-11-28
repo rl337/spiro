@@ -136,10 +136,7 @@ fn io_specs(kind: ModalityKind) -> (Vec<IoSpec>, Vec<IoSpec>) {
                 shape: Shape::new([4096]),
                 dtype: DataType::U8,
             };
-            (
-                vec![pixel_values_sd.clone(), filter_json],
-                vec![image_out],
-            )
+            (vec![pixel_values_sd.clone(), filter_json], vec![image_out])
         }
     }
 }

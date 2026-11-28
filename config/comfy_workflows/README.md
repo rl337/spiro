@@ -9,5 +9,7 @@
 Run:
 
 ```bash
+# In an activated virtual environment, from the repository root:
+python3 -m pip install -e .
 ./scripts/local-qwen-image-pipeline.sh
 ```

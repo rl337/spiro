@@ -2,7 +2,7 @@
 
 # spiro → Universal Inference Engine (UIE)
 
-This repository began as a small Python Spirograph generator (`spiro.py`). It is being evolved into a **universal inference engine** written in Rust, with the original drawing retained as a reference workload.
+This repository began as a small Python Spirograph generator (`spiro.spirograph`). It is being evolved into a **universal inference engine** written in Rust, with the original drawing retained as a reference workload.
 
 **Mandate:** build a **good inference engine at any scale**. That goal does not
 change for edge work — but when we must **compromise**, we favor **edge and
@@ -21,12 +21,12 @@ preview and GitHub Pages setup.
 
 | Path | Role |
 |------|------|
-| `spiro.py` | Original PIL-based spirograph script |
+| `python/src/spiro/spirograph.py` | Original Spirograph drawing in the Python package |
 | `crates/uie-core` | Core engine: tensors, backends, runtime, model traits |
 | `crates/uie-spiro` | Rust port of the spiro workload + demo binary |
 | `crates/uie-ipc` | Byte-channel protocol + in-process / Unix transports |
 | `crates/uie-serve` | Long-running inference on a Unix domain socket |
-| `python/uie_client.py` | Minimal Python client for the socket API |
+| `python/src/spiro/uie_client.py` | Minimal Python client for the socket API |
 | `crates/uie-loader-gguf` | US-010: GGUF text completions (LM Studio weights) |
 | `crates/uie-llm` | CLI: `list-gguf`, `--prompt` completion |
 | `Cargo.toml` | Rust workspace root |
@@ -39,14 +39,35 @@ cargo run -p uie-spiro
 
 Writes `output.jpg` (same 2048×2048 artwork as the Python script).
 
-## Inference byte channel (IPC)
-
-Run a socket engine and call it from Python (stubs today; ONNX when the loader crate builds):
+The original drawing and Python clients share the `spiro` package. To run the
+Python reference in an activated virtual environment:
 
 ```bash
-cargo run -p uie-serve
-python3 python/uie_client.py --stub llm
+python -m pip install -e '.[drawing]'
+python -m spiro.spirograph
 ```
+
+## Inference byte channel (IPC)
+
+Install the Python clients into an activated virtual environment, then start
+the socket engine:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+cargo run -p uie-serve
+```
+
+In another terminal with that environment activated:
+
+```bash
+python3 -m spiro.uie_client --stub llm
+```
+
+The distribution is `spiro-python`, imported as `spiro.uie_client` (and
+`spiro.comfy_client` / `spiro.lmstudio_client`). Run the client from the repository
+root or pass `--repo /path/to/spiro`. See the [installation and migration guide](docs/api.md#install-and-import).
 
 In-process tests use the same framing via `InProcessChannel` (`cargo test -p uie-ipc`). See [US-020](docs/stories/020-inference-byte-channel.md).
 
@@ -100,4 +121,4 @@ flowchart TB
 1. **Real model loaders** — ONNX / SafeTensors / GGUF implementing `ModelLoader`.
 2. **Graph executor** — wire `Session` I/O to `Backend::execute` for each `Op` in `ExecutionPlan`.
 3. **Backend plugins** — dynamic registration (`BackendRegistry`) and optional `uie-backend-*` crates (CPU today; **Pi GPU** [US-030](docs/stories/030-pi-gpu-backend.md) and **NPU** [US-031](docs/stories/031-npu-backend.md) when hardware is available).
-4. **Python bridge** — optional PyO3 crate wrapping `uie-core` so `spiro.py` can call the Rust runtime.
+4. **Python bridge** — optional PyO3 crate wrapping `uie-core` so `spiro.spirograph` can call the Rust runtime.

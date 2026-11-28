@@ -9,7 +9,7 @@ From the repository root, with Python 3.12 and the repository's Rust toolchain:
 
 ```bash
 python3.12 -m venv .venv-docs
-.venv-docs/bin/python -m pip install -r docs/requirements.txt
+.venv-docs/bin/python -m pip install -e . -r docs/requirements.txt
 DOCS_PYTHON=.venv-docs/bin/python bash scripts/build-docs.sh
 .venv-docs/bin/python -m http.server --directory docs/_build/html 8000
 ```
@@ -65,9 +65,13 @@ Add new guides to the toctree in `index.md`. Use relative Markdown links between
 guides and full GitHub URLs for source files outside `docs/`. Heading fragments
 are generated to match Markdown anchors. Story templates are excluded.
 
-`api.md` selects import-safe client modules. Autodoc imports code during a build;
-keep network calls and other actions inside functions. The original `spiro.py`
-is intentionally excluded because it draws on import.
+`api.md` selects import-safe `spiro.*` client modules from the installed
+`spiro-python` distribution. Sphinx does not modify `sys.path`; install the
+package into the same environment as Sphinx. Autodoc imports code during a build;
+keep network calls and other actions inside functions. The original drawing is
+documented as `spiro.spirograph`; it allocates and draws only when `render()` or
+the module CLI is invoked. Pillow is an optional `drawing` extra and is not
+required to import the module or build its reference page.
 
 The [public API policy](public-api.md) defines application, extension, and
 experimental surfaces. Update source documentation and runnable examples when

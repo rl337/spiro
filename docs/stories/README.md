@@ -81,13 +81,13 @@ See [acceptance-tests.md](../acceptance-tests.md) and [contributing.md](../contr
 ## By crate
 
 - **`uie-core`:** US-002 – US-007  
-- **`uie-spiro`:** US-008  
+- **`uie-spiro`, `python/src/spiro/spirograph.py`:** US-008
 - **`uie-loader-onnx`, `uie-mnist`, `models/`:** US-009  
 - **Future loaders / demos:** US-010 – US-019, US-032  
 - **`uie-embeddings`:** US-033
 - **`uie-iv`:** US-024, US-039
 - **In-process hosts:** US-034 – US-036 ([requirements](../requirements/in-process-host.md))
-- **`uie-ipc`, `uie-serve`, `python/`:** US-020  
+- **`uie-ipc`, `uie-serve`, Python clients in `python/src/spiro/`:** US-020
 - **`uie-catalog`, `config/model_roots.example.yaml`:** US-021  
 - **`uie-pipeline`:** US-022  
 - **`uie-acceptance`, `python/acceptance/`:** all US-*  

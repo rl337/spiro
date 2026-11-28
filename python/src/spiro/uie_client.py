@@ -6,7 +6,8 @@ Requires the engine daemon:
   cargo run -p uie-serve
 
 Example:
-  python3 python/uie_client.py --stub llm
+  python3 -m pip install -e .
+  python3 -m spiro.uie_client --stub llm
 """
 
 from __future__ import annotations
@@ -120,8 +121,8 @@ def main() -> int:  # noqa: D103
     parser.add_argument(
         "--repo",
         type=Path,
-        default=Path(__file__).resolve().parent.parent,
-        help="Repository root",
+        default=Path.cwd(),
+        help="Repository root containing models/stubs (default: current directory)",
     )
     args = parser.parse_args()
 

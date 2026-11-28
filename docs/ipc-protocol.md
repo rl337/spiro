@@ -116,12 +116,15 @@ socket framing compatibility.
 
 ## Python usage (requires a running local server)
 
-Start `cargo run -p uie-serve`, then run from the repository root:
+Install the Python clients with `python3 -m pip install -e .` in an activated
+virtual environment ([installation and migration](api.md#install-and-import)).
+Start `cargo run -p uie-serve`, then run from the repository root using that
+environment's Python:
 
 ```python
 from pathlib import Path
 import struct
-from python.uie_client import UIE_PROTOCOL_VERSION, roundtrip
+from spiro.uie_client import UIE_PROTOCOL_VERSION, roundtrip
 
 hello = roundtrip("/tmp/uie.sock", {
     "type": "hello", "protocol_version": UIE_PROTOCOL_VERSION,

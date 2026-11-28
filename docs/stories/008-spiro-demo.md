@@ -2,7 +2,7 @@
 
 **Status:** shipped  
 **Personas:** Tracy, Jenna  
-**Crate / path:** `crates/uie-spiro`, `spiro.py`
+**Crate / path:** `crates/uie-spiro`, `python/src/spiro/spirograph.py`
 
 ## User story
 
@@ -12,7 +12,7 @@
 
 ## In plain terms
 
-The Spirograph [workload](../glossary.md#workload) traces hypocycloid curves into a 2048×2048 RGB grid—the same math as `spiro.py`, ported to Rust:
+The Spirograph [workload](../glossary.md#workload) traces hypocycloid curves into a 2048×2048 RGB grid—the same math as `spiro.spirograph`, ported to Rust:
 
 1. Allocate a [tensor](./002-tensors.md) shaped `[2048, 2048, 3]` with type `U8`.
 2. Create an [inference runtime](./004-runtime-sessions.md) with the [CPU backend](./003-backends-cpu.md).
@@ -38,15 +38,21 @@ The demo does **not** yet express spiro steps as [graph operations](./006-operat
 ## Acceptance notes
 
 - `cargo run -p uie-spiro` → `output.jpg` (large image; may take time).
-- Compare with `python spiro.py` for parity reference.
+- Compare with `python -m spiro.spirograph` for parity reference.
+- Install `python -m pip install -e '.[drawing]'` in a virtual environment first.
+  The original drawing ships beside the clients in the `spiro` package; importing
+  it does not allocate a canvas, import Pillow, or write an image.
 
 ## Acceptance tests
 
 | Runner | Path | Command |
 |--------|------|---------|
 | Rust | `crates/uie-acceptance/tests/us_008_spiro.rs` | `cargo test -p uie-acceptance --test us_008_spiro` |
+| Python | `python/acceptance/test_us_008_spirograph.py` | `python3 -m unittest discover -s python/acceptance -p test_us_008_spirograph.py -v` |
 
 ## Observability
 
 - **Events:** `spiro_demo_entrypoint`, `spiro_module_sources_present`
 - **CI test:** `us_008_spiro.rs`
+- **Python:** `assert_story_events` and RGB pixel SHA-256 compared with a baseline
+  captured from the original curve with identical inputs.
