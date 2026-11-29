@@ -20,6 +20,8 @@ jobs:
           cache: pip
           cache-dependency-path: docs/requirements.txt
       - uses: dtolnay/rust-toolchain@1.96.0
+        with:
+          components: rustfmt, clippy
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
