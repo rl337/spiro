@@ -137,10 +137,7 @@ fn bench_prompt() -> String {
 
 pub fn format_bench_report(report: &BenchReport) -> String {
     let mut out = String::new();
-    out.push_str(&format!(
-        "gpu_layers={}\n",
-        report.gpu_layers
-    ));
+    out.push_str(&format!("gpu_layers={}\n", report.gpu_layers));
     out.push_str(
         "story   case      prefill_ms  prefill_tok  reused  ttft_ms  decode_tps  total_ms\n",
     );

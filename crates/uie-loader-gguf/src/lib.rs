@@ -12,13 +12,13 @@ mod loader;
 mod model;
 mod vision;
 
+pub use bench::{format_bench_report, run_prefix_bench, BenchReport};
 pub use chat::format_user_message_engine;
 pub use complete::{
     complete_chat_user_message, complete_chat_user_message_budgeted, complete_from_prompt,
     complete_from_prompt_budgeted, complete_with_arc_budget, complete_with_engine_budgeted,
     CompleteOptions, CompleteResult, GgufCompletionSession,
 };
-pub use bench::{format_bench_report, run_prefix_bench, BenchReport};
 pub use engine::{GgufEngine, GgufLoadOptions};
 pub use gpu::{classify_ggml_devices, GgufGpuOffload, LiveGgmlAcceleratorProbe};
 

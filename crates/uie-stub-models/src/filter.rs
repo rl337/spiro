@@ -4,7 +4,6 @@ use serde::Deserialize;
 use uie_core::error::{Error, Result};
 use uie_core::tensor::{Shape, Tensor};
 
-
 /// Request body carried in the `filter_json` U8 tensor.
 #[derive(Debug, Clone, Deserialize, PartialEq)]
 pub struct FilterRequest {
@@ -40,9 +39,7 @@ pub fn parse_filter_json(bytes: &[u8]) -> Result<FilterRequest> {
     if trimmed.is_empty() {
         return Ok(FilterRequest { filters: vec![] });
     }
-    serde_json::from_slice(trimmed).map_err(|e| {
-        Error::InvalidShape(format!("filter_json: {e}"))
-    })
+    serde_json::from_slice(trimmed).map_err(|e| Error::InvalidShape(format!("filter_json: {e}")))
 }
 
 /// Apply filters to NCHW f32 image `[1, 3, H, W]` in \[0, 1\].
