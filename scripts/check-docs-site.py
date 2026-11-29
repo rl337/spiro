@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Check the combined site's local navigation, assets, and static anchors offline."""
 
+import hashlib
+import json
 import re
 from functools import cache
 from html.parser import HTMLParser
@@ -47,6 +49,24 @@ def main() -> int:
     ]:
         if not (root / required).is_file():
             errors.append(f"missing required site file: {required}")
+    chat = root / "browser-chat"
+    try:
+        manifest = json.loads((chat / "build-manifest.json").read_text())
+        assert manifest["runtime"] == {"name": "@wllama/wllama", "version": "4.0.0"}
+        assert manifest["modelIncluded"] is False
+        expected = {"build-manifest.json"}
+        for entry in manifest["files"]:
+            file = (chat / entry["path"]).resolve()
+            assert file.is_relative_to(chat.resolve())
+            assert file.is_file()
+            assert file.stat().st_size == entry["bytes"]
+            assert hashlib.sha256(file.read_bytes()).hexdigest() == entry["sha256"]
+            expected.add(entry["path"])
+        actual = {str(file.relative_to(chat)) for file in chat.rglob("*") if file.is_file()}
+        assert actual == expected, "unexpected files in browser chat artifact"
+        assert not any(name.endswith(".gguf") or "node_modules" in name for name in actual)
+    except (OSError, KeyError, ValueError, AssertionError) as exc:
+        errors.append(f"browser chat static artifact: {exc}")
     pages = list(root.rglob("*.html"))
     for path in pages:
         for href in read_page(path).links:

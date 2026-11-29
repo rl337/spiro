@@ -10,6 +10,13 @@ Start with the [documentation guide](README.md), explore the
 [user stories](stories/README.md), or use the [Python API reference](api.md).
 Stories distinguish implemented behavior from planned capabilities.
 
+## Chat with a local model in your browser
+
+<a href="browser-chat/index.html">Open Spiro browser chat</a>, choose a Qwen3 0.6B GGUF file,
+and click **Load model**. The selected file and dialogue stay in the browser.
+The page runs on CPU, with a single-thread path for ordinary static hosting.
+See the [browser guide](stories/026-browser-wasm-inference.md) for setup and limits.
+
 ## Try the drawing workload
 
 ```bash

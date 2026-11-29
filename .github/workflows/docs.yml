@@ -20,6 +20,23 @@ jobs:
           cache: pip
           cache-dependency-path: docs/requirements.txt
       - uses: dtolnay/rust-toolchain@1.96.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/qwen/package-lock.json
+      - name: Install browser chat dependencies
+        working-directory: web/qwen
+        run: npm ci
+      - name: Check local-file browser chat contracts and packaging
+        working-directory: web/qwen
+        run: npm run test:unit
+      - name: Install Chromium for browser chat UI checks
+        working-directory: web/qwen
+        run: npx playwright install --with-deps chromium
+      - name: Check picker UI on plain and isolated origins (no weights)
+        working-directory: web/qwen
+        run: npm test
       - name: Install documentation dependencies
         run: python -m pip install -r docs/requirements.txt
       - name: Build documentation and run API examples (warnings are errors)

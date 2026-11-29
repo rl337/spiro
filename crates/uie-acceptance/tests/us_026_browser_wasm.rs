@@ -46,6 +46,20 @@ fn us_026_wasm_packaging_assets() {
     );
     log.record("wasm_chromium_workflow_present");
 
+    for path in [
+        "web/qwen/index.html",
+        "web/qwen/engine.js",
+        "web/qwen/build.mjs",
+        "web/qwen/engine.test.mjs",
+        "web/qwen/qwen.spec.mjs",
+    ] {
+        assert!(
+            root.join(path).is_file(),
+            "missing static chat source: {path}"
+        );
+    }
+    log.record("browser_chat_static_sources_present");
+
     assert_story_events(
         &log,
         &[
@@ -54,6 +68,7 @@ fn us_026_wasm_packaging_assets() {
             "playwright_spec_present",
             "wasm_ci_script_present",
             "wasm_chromium_workflow_present",
+            "browser_chat_static_sources_present",
         ],
     );
 }

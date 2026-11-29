@@ -140,6 +140,8 @@ stories:
       - crates/uie-acceptance/tests/us_026_browser_wasm.rs
     supplemental_acceptance:
       - crates/uie-wasm/src/engine.rs
+      - web/qwen/engine.test.mjs
+      - web/qwen/qwen.spec.mjs
   US-027:
     acceptance:
       - crates/uie-acceptance/tests/us_027_bounded_state.rs

@@ -5,11 +5,12 @@ client reference pages. Existing Markdown files remain the source of truth.
 
 ## Local build
 
-From the repository root, with Python 3.12 and the repository's Rust toolchain:
+From the repository root, with Python 3.12, Node.js 22/npm, and the repository's Rust toolchain:
 
 ```bash
 python3.12 -m venv .venv-docs
 .venv-docs/bin/python -m pip install -r docs/requirements.txt
+npm ci --prefix web/qwen
 DOCS_PYTHON=.venv-docs/bin/python bash scripts/build-docs.sh
 .venv-docs/bin/python -m http.server --directory docs/_build/html 8000
 ```
@@ -18,7 +19,7 @@ Open <http://localhost:8000>. Search, navigation, and the logo work under the
 GitHub Pages `/spiro/` path as well as locally. Build output is ignored by Git.
 The build checks selected Python docstrings, runs Rust documentation examples,
 builds Rust reference pages with warnings denied, and builds Sphinx strictly.
-The resulting artifact contains Rust references under `rust/`.
+The resulting artifact contains Rust references under `rust/` and the static local-file chat app under `browser-chat/`. The app includes the pinned JavaScript/WebAssembly runtime and its license, never model weights. Ordinary hosting uses one CPU thread; isolated hosting can use multiple threads. Readers choose their own GGUF and need no Node.js or local server.
 Generated HTML is rebuilt fresh. An offline site check verifies local links,
 assets, static anchors, and the crate landing pages before upload. Rustdoc's root
 redirect and one inherited `tracing` documentation link are repaired during
@@ -26,7 +27,7 @@ assembly; no runtime code or dependency source is rewritten.
 
 For a faster prose-only preview, run
 `.venv-docs/bin/python -m sphinx -n -W --keep-going -b html docs docs/_build/html`.
-This does not create or refresh Rust reference pages.
+This does not create or refresh Rust reference pages or the browser app. Stage the latter with `node web/qwen/build.mjs docs/_build/html/browser-chat` after installing the locked browser dependencies.
 
 ## Editing
 
