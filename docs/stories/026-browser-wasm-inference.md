@@ -8,15 +8,22 @@
 
 **As a** Pete  
 **I want** CPU inference in Chromium, with a hosted chat page that reads a model I choose locally
-**So that** I can run the tiny ONNX classifier or chat with Qwen3 0.6B without uploading my model or running an inference server.
+**So that** I can run the tiny ONNX classifier or chat with a compatible local GGUF model without uploading my model or running an inference server.
 
 ## Use browser chat
 
-<a href="../browser-chat/index.html">Open browser chat</a>, choose a local
-[Qwen3 0.6B GGUF](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF), and click
+<a href="../browser-chat/index.html">Open browser chat</a>, choose a compatible local GGUF chat model, and click
 **Load model**. After **Ready on CPU**, enter a message and click **Send**.
 Readers do not install Node.js or start a local server. The page downloads its
 application/runtime assets; the selected model and messages stay in the browser.
+
+The picker does not restrict model family or parameter count. The bundled runtime
+must support the model architecture, quantization, and chat template, and the
+model must fit in available browser memory. The current picker handles a single
+GGUF file. [Qwen3 0.6B Q8_0](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF) is the
+live-tested example, not a required model. The loaded model's name appears on the page.
+Qwen3-VL-2B-Instruct Q4_K_M has also been checked manually for text chat using
+the main model GGUF. Image input and separate `mmproj` files are not exposed by this interface.
 
 The page displays the runtime's actual thread count. Ordinary static hosting
 uses one thread, including the nested GitHub Pages path. Cross-origin-isolated

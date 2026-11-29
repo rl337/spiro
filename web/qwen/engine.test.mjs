@@ -6,7 +6,7 @@ import { assert_story_events } from './test-events.mjs';
 
 const output = await buildSite();
 const { BrowserChatEngine } = await import(new URL('./dist/engine.js', import.meta.url));
-const file = () => new File(['GGUFfixture'], 'fixture.gguf');
+const file = () => new File(['GGUFfixture'], 'another-chat-model.gguf');
 function fakeRuntime() {
   return {
     calls: [], threads: 0,
@@ -38,7 +38,7 @@ test('US-026 static artifact contains pinned resources and no model', async () =
   await assert.rejects(buildSite('/'), /Output must not overwrite source/);
 });
 
-test('US-026 local File goes directly to the runtime; plain hosts use one thread', async () => {
+test('US-026 any local GGUF File reaches the runtime; plain hosts use one thread', async () => {
   for (const isolated of [false, true]) {
     const runtime = fakeRuntime();
     const engine = new BrowserChatEngine({ isolated, createRuntime: () => runtime });
@@ -47,6 +47,7 @@ test('US-026 local File goes directly to the runtime; plain hosts use one thread
     await engine.load(selected);
     events.push('local_file_loaded');
     assert.equal(runtime.calls[0][0], selected);
+    assert.equal(engine.info.metadata['general.architecture'], 'fixture');
     assert.equal(engine.threads, isolated ? 4 : 1);
     assert.equal(engine.multithread, isolated);
     await engine.chat('hello');

@@ -1,6 +1,7 @@
 import { BrowserChatEngine } from './engine.js';
 
 const status = document.querySelector('#status');
+const modelName = document.querySelector('#model-name');
 const transcript = document.querySelector('#transcript');
 const prompt = document.querySelector('#prompt');
 const fileInput = document.querySelector('#model-file');
@@ -37,10 +38,12 @@ load.addEventListener('click', async () => {
   controls('loading');
   status.textContent = 'Loading local model…';
   delete document.body.dataset.error;
+  const selectedFile = fileInput.files[0];
   engine = new BrowserChatEngine({ preferredDevice: 'cpu' });
   window.qwen = engine;
   try {
-    await engine.load(fileInput.files[0]);
+    await engine.load(selectedFile);
+    modelName.textContent = `Model: ${engine.info.metadata?.['general.name'] || selectedFile.name}`;
     status.textContent = `Ready on CPU · ${engine.threads} thread${engine.threads === 1 ? '' : 's'} · loaded in ${(engine.loadMs / 1000).toFixed(1)}s`;
     document.body.dataset.ready = '1';
     controls('ready');
@@ -90,6 +93,7 @@ unload.addEventListener('click', async () => {
   try {
     await engine.dispose();
     status.textContent = 'Model unloaded. Choose a local GGUF file to begin.';
+    modelName.textContent = 'No model loaded.';
   } catch (error) {
     failed = true;
     status.textContent = `Could not finish unloading: ${error.message}. Reload this page before choosing another model.`;

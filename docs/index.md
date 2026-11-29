@@ -12,7 +12,7 @@ Stories distinguish implemented behavior from planned capabilities.
 
 ## Chat with a local model in your browser
 
-<a href="browser-chat/index.html">Open Spiro browser chat</a>, choose a Qwen3 0.6B GGUF file,
+<a href="browser-chat/index.html">Open Spiro browser chat</a>, choose a compatible GGUF chat model,
 and click **Load model**. The selected file and dialogue stay in the browser.
 The page runs on CPU, with a single-thread path for ordinary static hosting.
 See the [browser guide](stories/026-browser-wasm-inference.md) for setup and limits.

@@ -1,9 +1,27 @@
 # Local-file browser chat (US-026)
 
-The static app loads a **user-selected Qwen3 0.6B GGUF** directly through the
+The static app loads a **user-selected, compatible GGUF chat model** directly through the
 browser File API into `@wllama/wllama@4.0.0`. Model bytes are not uploaded or
 fetched from a server. Messages stay in the page. This remains a llama.cpp WASM
 executor alongside Spiro's separate Rust ONNX/WASM path.
+
+## Compatible models
+
+The picker is not tied to a model family or parameter count. It accepts one
+GGUF file and passes it directly to the bundled runtime. Supported architectures,
+quantization formats, chat templates, and available browser/WASM memory determine
+whether a model can load and chat. A `.gguf` extension or valid header alone is
+not a compatibility guarantee. Embedding-only models and vision projector files
+are not chat models; split-file selection is not exposed by this picker.
+
+Qwen3 0.6B Q8_0 is a tested example, not a requirement. The opt-in live acceptance
+suite below deliberately uses that known fixture; the application has no Qwen
+architecture, filename, or model-size allowlist. The page displays the loaded
+model's metadata name, falling back to the chosen filename.
+
+Qwen3-VL-2B-Instruct Q4_K_M has also been checked manually for text chat.
+Choose the main model GGUF, rather than its separate `mmproj` projector file.
+This interface accepts text messages; it does not expose image input.
 
 ## Use the hosted page
 

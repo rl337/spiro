@@ -10,6 +10,8 @@ test('US-026 picker handles invalid local files without a model request', async 
   await page.goto('./');
   await expect(page.locator('#load')).toBeDisabled();
   await expect(page.locator('#send')).toBeDisabled();
+  await expect(page.locator('#model-name')).toHaveText('No model loaded.');
+  await expect(page.locator('body')).toContainText('compatible GGUF chat model');
   await page.locator('#model-file').setInputFiles({ name: 'empty.gguf', mimeType: 'application/octet-stream', buffer: Buffer.alloc(0) });
   await page.locator('#load').click();
   await expect(page.locator('#status')).toContainText('non-empty');
@@ -47,6 +49,8 @@ test('US-026 local Qwen file chats offline on the staged static app', async ({ p
     await expect(page.locator('#send')).toBeDisabled();
     await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 240000 });
     events.push('local_file_loaded');
+    await expect(page.locator('#model-name')).toContainText('Model: ');
+    await expect(page.locator('#model-name')).not.toHaveText('No model loaded.');
     Object.assign(evidence, await page.evaluate(() => ({ settings: qwen.settings,
       threads: qwen.threads, multithread: qwen.multithread, isolated: crossOriginIsolated,
       architecture: qwen.info.metadata['general.architecture'] })));
@@ -101,6 +105,7 @@ test('US-026 local Qwen file chats offline on the staged static app', async ({ p
     expect(errors).toEqual([]);
     await page.locator('#unload').click();
     await expect(page.locator('#status')).toContainText('Model unloaded');
+    await expect(page.locator('#model-name')).toHaveText('No model loaded.');
     await expect(page.locator('#model-file')).toBeEnabled();
     await expect(page.locator('#send')).toBeDisabled();
     expect(await page.evaluate(() => window.qwen)).toBeNull();
