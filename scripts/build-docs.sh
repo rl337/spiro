@@ -57,4 +57,6 @@ for page in destination.rglob("*.html"):
         page.write_text(content.replace(old, new), encoding="utf-8")
 print("Combined documentation: docs/_build/html/index.html")
 PY
+# The browser app contains runtime assets only; users select their own GGUF.
+node web/qwen/build.mjs docs/_build/html/browser-chat
 "$docs_python" scripts/check-docs-site.py

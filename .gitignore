@@ -29,3 +29,6 @@ web/mnist/test-results/
 web/qwen/node_modules/
 web/qwen/test-results/
 web/qwen/playwright-report/
+
+# Staged static browser chat artifact (US-026)
+web/qwen/dist/

@@ -57,7 +57,7 @@ Sibling products (e.g. [weirdness](https://github.com/rl337/weirdness)) that emb
 | [US-023](./023-inference-telemetry.md) | Execution telemetry (TTFT, throughput) | Pete, Jack | shipped |
 | [US-024](./024-dependency-injection.md) | Dependency injection (uie-iv / pyiv-style) | Jack, Pete | shipped |
 | [US-039](./039-named-dependency-bindings.md) | Named dependency bindings | Jack, Pete | shipped |
-| [US-026](./026-browser-wasm-inference.md) | Browser WASM inference (ONNX MNIST) | Pete, Liz | shipped |
+| [US-026](./026-browser-wasm-inference.md) | Browser WASM inference and local-file chat | Pete, Liz | shipped |
 
 ## Edge resources & measurement (planned)
 

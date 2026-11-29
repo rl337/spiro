@@ -131,22 +131,6 @@ def verify_checkins(cfg: dict, base: str) -> list[str]:
             if rel == f"docs/stories/{doc.name}":
                 touched_stories.add(sid)
 
-    required_stories: set[str] = set()
-    for rel in changed:
-        if any(glob_match(rel, pat) for pat in exempt):
-            continue
-        rel_posix = rel.replace("\\", "/")
-        matched_rule = False
-        for rule in rules:
-            if glob_match(rel_posix, rule["glob"]):
-                matched_rule = True
-                required_stories.update(rule.get("stories") or [])
-        if not matched_rule:
-            continue
-
-    if not required_stories:
-        return errors
-
     justified = cited_in_commits | touched_stories
     # Any acceptance test file edited satisfies its own story ids.
     for rel in changed:
@@ -155,13 +139,20 @@ def verify_checkins(cfg: dict, base: str) -> list[str]:
                 if rel == acc.replace("\\", "/"):
                     justified.add(sid)
 
-    missing = sorted(required_stories - justified)
-    if missing:
-        errors.append(
-            "Check-in must cite user story ID(s) in commit message (US-0NN) and/or "
-            f"update docs/stories for the feature. Touched paths require one of "
-            f"{sorted(required_stories)}; missing justification for: {missing}"
-        )
+    # Each rule lists allowed alternatives. Satisfy every matching rule separately
+    # so a broad rule cannot bypass a narrower story requirement.
+    for rel in changed:
+        if any(glob_match(rel, pat) for pat in exempt):
+            continue
+        for rule in rules:
+            allowed = set(rule.get("stories") or [])
+            if glob_match(rel, rule["glob"]) and allowed and not allowed & justified:
+                errors.append(
+                    "Check-in must cite user story ID(s) in commit message (US-0NN) "
+                    "and/or update docs/stories for the feature. "
+                    f"{rel} (rule {rule['glob']}) requires one of "
+                    f"{sorted(allowed)}; no matching justification found"
+                )
     return errors
 
 
