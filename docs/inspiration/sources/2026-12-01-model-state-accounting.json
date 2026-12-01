@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-01",
+  "archive_snapshot": "ce316b2b8dd8dcc58cb460f622480b6a5ede5d60",
+  "repo_snapshot": "cd6db8096ba2b925f6a981d127f68e298c696cc0",
+  "method": "Enumerated 1798 post filenames Nov24–28; prioritized Spiro ties and selected public records; W49 dedicated feed empty; Nov29–30 directories unavailable at snapshot. Not an exhaustive read.",
+  "capability_id": "TR-20261201-LOOP-STATE",
+  "kept": [
+    {
+      "post_id": "2126662391261978907",
+      "url": "https://huggingface.co/blog/inkling2mini",
+      "decision": "partial; US-027/025/037/038/028",
+      "upstream_read": true
+    }
+  ],
+  "deferred": [
+    {
+      "post_id": "2126809419245822394",
+      "reason": "Hotwire mixed quants/projector; audit loader compatibility"
+    },
+    {
+      "post_id": "2126631199749927255",
+      "reason": "Silqing upstream unavailable; graph arena overlap"
+    },
+    {
+      "post_id": "2126587147939701144",
+      "reason": "Spark release unavailable; speculative backlog overlap"
+    },
+    {
+      "post_id": "2126946476584812984",
+      "reason": "Record not retrieved at attempted archive path"
+    }
+  ],
+  "counts": {
+    "archive_filenames": 1798,
+    "spiro_public_records_read": 4,
+    "kept_for_dossier": 1
+  },
+  "dossier": "docs/inspiration/trouble-model-state-accounting-2026-12-01.md"
+}
