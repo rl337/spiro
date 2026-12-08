@@ -19,6 +19,10 @@
 4. Investigate existing Tract / llama.cpp / ONNX Runtime delegation before writing new Rust kernels.
 5. Live Pi 4/5 measurements are optional and include thermal / memory effects.
 
+## Proposed follow-up (not implemented)
+
+[TR-20261208-TERNARY-FORMAT](../inspiration/trouble-ternary-kernel-contract-2026-12-08.md) extends acceptance to packed low-bit format/layout compatibility, numerical parity, bounded conversion or fallback, and actual versus requested kernel/phase telemetry. Existing scalar/fake-probe tests do not establish this behavior. Reuse US-007/010 and US-028; do not mark shipped until the proposed tests and relevant live runs establish support.
+
 ## Related stories
 
 - [US-003](./003-backends-cpu.md) — CPU backend
