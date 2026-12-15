@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-15",
+  "capability_id": "TR-20261215-SCOPED-DRAFTING",
+  "source_snapshot": "3493d207ae0f4337d19e5ad73f3b032c3e0e614e",
+  "query_methods": [
+    "daily directory census",
+    "targeted GitHub code search: speculative decoding, quantization, memory, agent recovery, Blender, skill",
+    "public facet read"
+  ],
+  "archive_days": 7,
+  "archive_post_count": 2494,
+  "kept": [
+    {
+      "post_id": "2130373203059208689",
+      "url": "https://arxiv.org/html/2608.24004v1",
+      "status": "method_reviewed",
+      "story_refs": [
+        "US-023",
+        "US-027",
+        "US-028",
+        "US-037",
+        "US-038"
+      ]
+    }
+  ],
+  "deferred": [
+    {
+      "post_id": "2131000093889229068",
+      "url": "https://arxiv.org/abs/2610.34103",
+      "status": "abstract_only"
+    },
+    {
+      "post_id": "2131241049893023767",
+      "url": "https://github.com/fly9i/spark-engine/releases/tag/v0.3.26",
+      "status": "README_review_only"
+    },
+    {
+      "post_id": "2132103279173931018",
+      "url": "https://almostanengineer.substack.com/p/rtx-3090-tool-calling-4-quantizations",
+      "status": "upstream_unavailable"
+    }
+  ],
+  "rejected_after_review": [],
+  "note": "Not a full content read; no benchmark or code run."
+}
