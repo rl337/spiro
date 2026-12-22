@@ -51,3 +51,8 @@
 
 - **Events:** `StoryEventLog` (`admission_contract_*`) plus `FakeMemoryBudget::take_events` (`Reserve` / `Reject` / `Commit` / `Release` / `ReleaseResidency`).
 - **CI test:** `us_025_bounded_admission.rs`
+
+
+## Pending research (not shipped)
+
+[TR-20261222-TIERED-WEIGHTS](../inspiration/trouble-tiered-weight-residency-2026-12-22.md) proposes acceptance for loader-backed tiered weight residency and a shared weight/state/staging budget. Current fake-budget tests do not validate streamed weights; no new executable assertions or implementation are included in this research change.
