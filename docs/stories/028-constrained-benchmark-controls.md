@@ -19,6 +19,10 @@
 4. Count generated tokens from tokenizer / server usage — **never** transport chunk counts. Warm cache hits are not cold prefill.
 5. Negative controls (loops, wrong retrieval, over-budget) must not promote; retain failed data. Live Pi 4/5 runs are opt-in and report conditions (thermal / throttle) when available.
 
+## Proposed research-backed acceptance extension (pending implementation)
+
+See [TR-20261229-EDGE-RELIABILITY](../inspiration/trouble-edge-reliability-2026-12-29.md) for deployment-identity qualification, deadline/quality denominators, sustained throughput, energy-boundary and failure/resume scenarios. Extend the existing registered acceptance test; do not treat the proposed assertions as shipped. Existing frozen-configuration and cold/warm coverage remains required.
+
 ## Related stories
 
 - [US-009](./009-onnx-mnist.md) — tiny classifier panel member
